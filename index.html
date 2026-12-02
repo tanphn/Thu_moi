@@ -929,11 +929,11 @@
     const DEFAULT_NOTES = [
       {
         id: '1',
-        author: 'Tuấn',
+        author: 'Nhật Tân',
         role: 'Người yêu',
         color: '#FFFBEA',
-        message: 'Tự hào về em nhất. 4 năm qua vất vả rồi, hôm nay tận hưởng trọn vẹn nhé.',
-        photo: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80'
+        message: 'Tự hào về em nhất. 4 năm qua vất vả rồi, hôm nay tận hưởng trọn vẹn nhé!',
+        photo: 'images/cover.jpg'
       },
       {
         id: '2',
@@ -944,7 +944,7 @@
       },
       {
         id: '3',
-        author: 'Team Kế Toán 02',
+        author: 'Team Kế Toán',
         role: 'Bạn cùng lớp',
         color: '#EAEFEA',
         message: 'Chúc tân cử nhân sau này ra trường cân đối số nào chuẩn số đó và luôn giữ nụ cười tươi!'
@@ -1152,18 +1152,60 @@
         .subscribe();
     }
 
-    function loadNotesFromLocalStorage() {
-      const saved = localStorage.getItem('grad_paper_notes');
-      if (saved) {
-        try { userNotes = JSON.parse(saved); } catch(e) { userNotes = [...DEFAULT_NOTES]; }
-      } else {
-        userNotes = [...DEFAULT_NOTES];
+    async function loadNotesFromLocalStorage() {
+      const isLocalDev = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+      if (!isLocalDev) {
+        const saved = localStorage.getItem('grad_paper_notes');
+        if (saved) {
+          try {
+            userNotes = JSON.parse(saved);
+            renderNotes();
+            return;
+          } catch(e) {}
+        }
       }
+
+      try {
+        const resp = await fetch('luu-but/wishes.json');
+        if (resp.ok) {
+          const fileNotes = await resp.json();
+          if (Array.isArray(fileNotes) && fileNotes.length > 0) {
+            userNotes = fileNotes;
+            renderNotes();
+            return;
+          }
+        }
+      } catch(e) {}
+
+      userNotes = [...DEFAULT_NOTES];
       renderNotes();
     }
 
     function saveNotesToLocalStorage() {
       localStorage.setItem('grad_paper_notes', JSON.stringify(userNotes));
+    }
+
+    async function syncWishesToProject() {
+      if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') return false;
+      try {
+        const resp = await fetch('/api/save-wishes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(userNotes)
+        });
+        if (resp.ok) {
+          const result = await resp.json();
+          if (result && Array.isArray(result.notes)) {
+            userNotes = result.notes;
+            renderNotes();
+          }
+          localStorage.removeItem('grad_paper_notes');
+          return true;
+        }
+      } catch (e) {
+        console.warn('Không lưu được wishes.json lên server local:', e);
+      }
+      return false;
     }
 
     // 4. GỬI LỜI CHÚC
@@ -1239,11 +1281,12 @@
       setTimeout(() => setPage(6), 300);
     }
 
-    function saveNoteLocal(author, role, message, color, photo) {
+    async function saveNoteLocal(author, role, message, color, photo) {
       const newNote = { id: Date.now().toString(), author, role, message, color, photo };
       userNotes.unshift(newNote);
       saveNotesToLocalStorage();
       renderNotes();
+      await syncWishesToProject();
     }
 
     async function deleteNote(id) {
@@ -1269,6 +1312,7 @@
       userNotes = userNotes.filter(item => item.id !== id);
       saveNotesToLocalStorage();
       renderNotes();
+      await syncWishesToProject();
       showToast('Đã xóa lời nhắn');
     }
 
