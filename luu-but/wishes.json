@@ -1,24 +1,32 @@
 [
-  {
-    "id": "1",
-    "author": "Nhật Tân",
-    "role": "Người yêu",
-    "color": "#FFFBEA",
-    "message": "Tự hào về em nhất. 4 năm qua vất vả rồi, hôm nay tận hưởng trọn vẹn nhé!",
-    "photo": "images/cover.jpg"
-  },
-  {
-    "id": "2",
-    "author": "Lan Anh",
-    "role": "Bạn thân",
-    "color": "#F9F6F0",
-    "message": "Chúc mừng mày chính thức xong 4 năm ở HUB! Mau đi làm rồi khao tao bữa lẩu nha."
-  },
-  {
-    "id": "3",
-    "author": "Team Kế Toán",
-    "role": "Bạn cùng lớp",
-    "color": "#EAEFEA",
-    "message": "Chúc tân cử nhân sau này ra trường cân đối số nào chuẩn số đó và luôn giữ nụ cười tươi!"
-  }
+    {
+        "id":  "1796189441058",
+        "author":  "Hồ Chí Minh",
+        "role":  "Gia đình",
+        "message":  "Bác cháu mình cùng đưa tổ quốc sánh vai cường quốc nhé !!!",
+        "color":  "#EAEFEA",
+        "photo":  "luu-but/images/wish_1796189441058.jpg"
+    },
+    {
+        "id":  "1",
+        "author":  "Nhật Tân",
+        "role":  "Người yêu",
+        "color":  "#FFFBEA",
+        "message":  "Tự hào về em nhất. 4 năm qua vất vả rồi, hôm nay tận hưởng trọn vẹn nhé!",
+        "photo":  "images/cover.jpg"
+    },
+    {
+        "id":  "2",
+        "author":  "Lan Anh",
+        "role":  "Bạn thân",
+        "color":  "#F9F6F0",
+        "message":  "Chúc mừng mày chính thức xong 4 năm ở HUB! Mau đi làm rồi khao tao bữa lẩu nha."
+    },
+    {
+        "id":  "3",
+        "author":  "Team Kế Toán",
+        "role":  "Bạn cùng lớp",
+        "color":  "#EAEFEA",
+        "message":  "Chúc tân cử nhân sau này ra trường cân đối số nào chuẩn số đó và luôn giữ nụ cười tươi!"
+    }
 ]

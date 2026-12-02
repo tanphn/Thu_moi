@@ -1178,6 +1178,20 @@
       } catch(e) {}
 
       userNotes = [...DEFAULT_NOTES];
+
+      try {
+        const resp = await fetch('luu-but/wishes.json');
+        if (resp.ok) {
+          const fileNotes = await resp.json();
+          if (Array.isArray(fileNotes) && fileNotes.length > 0) {
+            userNotes = fileNotes;
+            renderNotes();
+            return;
+          }
+        }
+      } catch(e) {}
+
+      userNotes = [...DEFAULT_NOTES];
       renderNotes();
     }
 
