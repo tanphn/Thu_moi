@@ -1,0 +1,19 @@
+# HƯỚNG DẪN BỎ NHẠC "ĐỪNG LÀM MỘT KẺ MỘNG MƠ"
+
+Bạn có 2 cách cực kỳ dễ để bài hát vang lên trên thiệp:
+
+---
+### CÁCH 1: Bỏ file mp3 vào thư mục music/ này (Khuyên dùng khi đưa lên mạng)
+1. Tải bài hát về máy (định dạng file `.mp3`).
+2. Đổi tên file thành:
+   `dung-lam-mot-ke-mong-mo.mp3` 
+   (hoặc `music.mp3`)
+3. Bỏ file đó vào đúng thư mục `music/` này.
+4. Mở trang web lên là thiệp sẽ tự động phát đúng bài hát này!
+
+---
+### CÁCH 2: Chọn file nhạc trực tiếp trên web (Không cần copy file)
+1. Mở trang web lên, bấm vào nút **`🔒 Chủ thiệp`** (Mã PIN: `1234`).
+2. Bấm **`✎ Sửa thông tin thiệp`**.
+3. Kéo xuống mục **Bài hát nền**: Bấm nút **"Chọn file nhạc MP3 từ máy"** và chọn bài hát trong máy tính của bạn.
+4. Bấm **Lưu** là bài hát sẽ phát ngay lập tức!

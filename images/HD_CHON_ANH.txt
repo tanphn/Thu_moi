@@ -1,0 +1,16 @@
+HƯỚNG DẪN ĐẶT TÊN ẢNH TRONG THƯ MỤC images/
+
+Bạn có thể:
+- Cách 1 (Nhanh nhất): Mở http://localhost:8080/ -> bấm nút "Chủ thiệp" (PIN 1234) -> bấm trực tiếp vào từng ảnh trên web để chọn ảnh từ máy tính. Hệ thống sẽ TỰ ĐỘNG ĐỔI TÊN và LƯU THẲNG VÀO THƯ MỤC images/ này!
+- Cách 2 (Thủ công): Copy ảnh vào thư mục này và đặt đúng tên sau:
+
+1. cover.jpg     -> Ảnh mặt ngoài thiệp (Trang 1 - Class of 2026)
+2. nam1.jpg      -> Ảnh lớn Năm nhất (Trang 2 - Ngày đầu nhập học)
+3. nam2.jpg      -> Ảnh nhỏ (Trang 2 - Góc tự học quen thuộc)
+4. nam3.jpg      -> Ảnh nhỏ (Trang 2 - Tan học chiều muộn)
+5. thuctap.jpg   -> Ảnh kỳ thực tập (Trang 3)
+6. khoaluan.jpg  -> Ảnh bảo vệ khóa luận (Trang 3)
+7. totnghiep.jpg -> Ảnh chân dung Tân cử nhân (Trang 3)
+8. gallery1.jpg  -> Ảnh album 1 (Trang 4 - Nắng chiều)
+9. gallery2.jpg  -> Ảnh album 2 (Trang 4 - Hoa và nụ cười)
+10. gallery3.jpg -> Ảnh album 3 (Trang 4 - Những buổi đi chơi)

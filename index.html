@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thư Mời Tốt Nghiệp — Nguyễn Ngọc Phụng</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23262320%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-size=%2252%22 fill=%22%23F6F3EC%22>P</text></svg>">
+
+  <!-- Google Fonts: Noto Serif (fallback cho Times New Roman trên điện thoại), Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Supabase JS Client v2 (Realtime & Cloud Database) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- YouTube IFrame Player API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <style>
+    :root {
+      --paper-bg: #F5F1E8;
+      --card-bg: #FCFBF7;
+      --ink-primary: #23201D;
+      --ink-secondary: #5E584F;
+      --ink-muted: #8C857B;
+      --accent-burgundy: #8C3B43;
+      --border-paper: #DDD5C7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      /* Họa tiết vân giấy mỹ thuật nhẹ nhàng thay cho lưới ô vuông */
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+      color: var(--ink-primary);
+      font-family: 'Times New Roman', Times, 'Noto Serif', Georgia, serif;
+      font-size: 15px;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    input, textarea, select, button {
+      font-family: inherit;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Times New Roman', Times, 'Noto Serif', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+    .font-handwritten {
+      font-family: 'Caveat', cursive;
+    }
+    .meta-tag {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Các trang chuyển cảnh toàn màn hình */
+    .slide-page {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4rem 1.25rem 3.8rem 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+    .slide-page.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      z-index: 10;
+    }
+
+    /* Thẻ giấy in thiệp - viền sắc nét, ít bo tròn công nghiệp */
+    .paper-sheet {
+      background: var(--card-bg);
+      border: 1px solid var(--border-paper);
+      box-shadow: 0 2px 12px rgba(35, 32, 29, 0.04), 0 1px 2px rgba(35, 32, 29, 0.03);
+      position: relative;
+    }
+
+    /* Khung viền lồng bên trong kiểu thiệp in letterpress */
+    .inner-frame {
+      border: 1px solid #EAE3D5;
+    }
+
+    /* Khung ảnh Polaroid / Album mộc */
+    .photo-frame {
+      background: #FFFFFF;
+      border: 1px solid #E2DBD0;
+      box-shadow: 0 3px 10px rgba(35, 32, 29, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .photo-frame:hover {
+      transform: translateY(-2px) rotate(0deg) !important;
+      box-shadow: 0 8px 18px rgba(35, 32, 29, 0.09);
+    }
+
+    /* Băng dính giấy Washi mờ */
+    .washi-tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 58px;
+      height: 16px;
+      background: rgba(218, 206, 188, 0.72);
+      border-left: 1px solid rgba(180, 165, 145, 0.35);
+      border-right: 1px solid rgba(180, 165, 145, 0.35);
+      z-index: 10;
+    }
+
+    /* Tem bưu điện tối giản */
+    .postal-stamp {
+      border: 1px dashed #BDB4A5;
+      background: #FAF7F0;
+    }
+
+    /* Đường xé răng cưa mảnh */
+    .tear-perforation {
+      background-image: repeating-linear-gradient(90deg, #B5A998, #B5A998 4px, transparent 4px, transparent 9px);
+      height: 1px;
+    }
+
+    /* Giấy note lưu bút */
+    .note-card {
+      box-shadow: 0 1px 4px rgba(35, 32, 29, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .note-card:hover {
+      transform: translateY(-2px) rotate(0deg) !important;
+      box-shadow: 0 6px 14px rgba(35, 32, 29, 0.08);
+    }
+
+    /* Giấy kẻ ngang nhẹ cho phần ghi chú nhỏ */
+    .lined-paper {
+      background-color: #FCFBF7;
+      background-image: repeating-linear-gradient(transparent, transparent 27px, #EAE3D5 28px);
+      line-height: 28px;
+    }
+
+    /* Nút bấm tối giản */
+    .btn-dark {
+      background: #23201D;
+      color: #FCFBF7;
+      border: 1px solid #23201D;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-dark:hover {
+      background: #3A3530;
+      border-color: #3A3530;
+    }
+    .btn-light {
+      background: #FCFBF7;
+      color: #23201D;
+      border: 1px solid #D5CCC0;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-light:hover {
+      background: #F1ECE2;
+      border-color: #B5AA9A;
+    }
+
+    /* Hiệu ứng sóng nhạc nhỏ */
+    @keyframes musicBar {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+    .music-bars.playing span:nth-child(1) { animation: musicBar 0.9s ease-in-out infinite 0s; }
+    .music-bars.playing span:nth-child(2) { animation: musicBar 0.9s ease-in-out infinite 0.2s; }
+    .music-bars.playing span:nth-child(3) { animation: musicBar 0.9s ease-in-out infinite 0.4s; }
+
+    /* Gợi ý kéo mở thiệp */
+    @keyframes nudgeRight {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+    .animate-nudge {
+      animation: nudgeRight 1.6s ease-in-out infinite;
+    }
+
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-thumb { background: #CFC6B8; border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- YOUTUBE BACKGROUND AUDIO PLAYER -->
+  <div id="youtube-player-container" style="position: absolute; top: -9999px; left: -9999px; width: 1px; height: 1px; pointer-events: none; opacity: 0; overflow: hidden;">
+    <div id="youtube-player"></div>
+  </div>
+
+  <!-- HTML5 Audio Fallback -->
+  <audio id="bg-audio" loop preload="auto">
+    <source src="music/dung-lam-mot-ke-mong-mo.mp3" type="audio/mp3">
+    <source src="music/music.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- THÔNG BÁO NHẸ (TOAST) -->
+  <div id="toast-box" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-[#23201D] text-[#FCFBF7] text-xs rounded-sm shadow-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- ============================================================
+       THANH ĐIỀU HƯỚNG GÓC TRÊN
+       ============================================================ -->
+  <header class="fixed top-3.5 left-0 right-0 z-40 px-4 sm:px-6 max-w-4xl mx-auto flex justify-between items-center pointer-events-none">
+    
+    <!-- KHU VỰC QUẢN TRỊ & TRẠNG THÁI -->
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="btn-unlock-admin" onclick="promptAdminUnlock()" class="px-2.5 py-1.5 rounded-sm btn-light text-[11px] font-medium flex items-center gap-1.5 opacity-65 hover:opacity-100 transition-opacity" title="Dành cho chủ thiệp (PIN mặc định: 1234)">
+        <svg class="w-3 h-3 text-[#5E584F]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span class="hidden sm:inline text-[#5E584F]">Chủ thiệp</span>
+      </button>
+
+      <div id="admin-toolbar" class="hidden flex items-center gap-1.5 bg-[#FAF7F0] border border-[#D5CCC0] p-1 rounded-sm">
+        <button onclick="openEditModal()" class="px-2.5 py-1 rounded-xs btn-dark text-[11px] font-medium">
+          Sửa thông tin
+        </button>
+        <button onclick="lockAdmin()" class="px-2 py-1 rounded-xs btn-light text-[11px] font-medium text-[#8C3B43]">
+          Khóa
+        </button>
+      </div>
+
+      <!-- Trạng thái Realtime -->
+      <div id="realtime-status-pill" class="hidden sm:flex items-center gap-1.5 px-2 py-1 rounded-sm bg-[#FCFBF7]/80 border border-[#E2DBD0] text-[10px] text-[#8C857B]">
+        <span id="realtime-dot" class="w-1.5 h-1.5 rounded-full bg-gray-400"></span>
+        <span id="realtime-text">Local</span>
+      </div>
+    </div>
+
+    <!-- Nút phát nhạc -->
+    <button onclick="toggleMusic()" class="pointer-events-auto px-3 py-1.5 rounded-sm btn-light text-[11px] font-medium flex items-center gap-2 max-w-[230px]" title="Phát hoặc tạm dừng nhạc nền">
+      <span id="music-indicator" class="music-bars flex items-end gap-[2px] h-3 shrink-0">
+        <span class="w-[2px] h-1 bg-[#8C3B43] block"></span>
+        <span class="w-[2px] h-2.5 bg-[#8C3B43] block"></span>
+        <span class="w-[2px] h-1.5 bg-[#8C3B43] block"></span>
+      </span>
+      <span id="music-label" class="truncate text-[#23201D]">A Little Dream of Me</span>
+    </button>
+  </header>
+
+  <!-- THANH TIẾN TRÌNH DƯỚI ĐÁY -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 bg-[#FCFBF7]/95 backdrop-blur-xs px-4 py-1.5 rounded-sm border border-[#DDD5C7] text-[11px] text-[#8C857B] max-w-[94vw] overflow-x-auto whitespace-nowrap shadow-xs">
+    <span onclick="setPage(1)" id="step-btn-1" class="cursor-pointer font-semibold text-[#23201D]">01. Thư mời</span>
+    <span class="text-[#D5CCC0]">/</span>
+    <span onclick="setPage(2)" id="step-btn-2" class="cursor-pointer hover:text-[#23201D]">02. Năm nhất & hai</span>
+    <span class="text-[#D5CCC0]">/</span>
+    <span onclick="setPage(3)" id="step-btn-3" class="cursor-pointer hover:text-[#23201D]">03. Ra trường</span>
+    <span class="text-[#D5CCC0]">/</span>
+    <span onclick="setPage(4)" id="step-btn-4" class="cursor-pointer hover:text-[#23201D]">04. Góc ảnh</span>
+    <span class="text-[#D5CCC0]">/</span>
+    <span onclick="setPage(5)" id="step-btn-5" class="cursor-pointer hover:text-[#23201D]">05. Gửi lời chúc</span>
+    <span class="text-[#D5CCC0]">/</span>
+    <span onclick="setPage(6)" id="step-btn-6" class="cursor-pointer hover:text-[#23201D]">06. Lưu bút</span>
+  </nav>
+
+
+  <!-- ============================================================
+       TRANG 1: PHONG BÌ & THƯ MỜI CHÍNH THỨC
+       ============================================================ -->
+  <section id="page-1" class="slide-page active">
+    
+    <div class="max-w-md w-full mx-auto my-auto">
+      
+      <!-- MẶT NGOÀI PHONG BÌ -->
+      <div id="envelope-closed" class="paper-sheet p-2.5 sm:p-3 transition-opacity duration-300">
+        <div class="inner-frame p-5 sm:p-7 text-left">
+          <div class="flex justify-between items-start mb-5">
+            <div>
+              <span class="meta-tag block mb-1.5">Graduation Invitation</span>
+              <h1 class="text-3xl sm:text-[34px] font-serif-luxury font-semibold text-[#23201D] leading-none">Thư Mời Tốt Nghiệp</h1>
+            </div>
+            
+            <div class="postal-stamp px-2.5 py-2 text-center w-14 cursor-pointer select-none" onclick="handleStampClick()" title="Tem kỷ niệm">
+              <span class="font-serif-luxury italic text-base text-[#8C3B43] block leading-none">HUB</span>
+              <span class="block w-full h-[1px] bg-[#D5CCC0] my-1"></span>
+              <span class="text-[9px] text-[#8C857B] tracking-widest block">2026</span>
+            </div>
+          </div>
+
+          <div class="my-5 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-5">
+            <!-- Ảnh đính mặt ngoài thiệp -->
+            <div class="shrink-0">
+              <div class="photo-frame p-1.5 pb-2.5 w-32 sm:w-32 relative -rotate-2 cursor-pointer" onclick="handlePhotoClick('p1-cover-img', 'file-p1-cover', 'Nguyễn Ngọc Phụng — 2026')">
+                <div class="washi-tape" style="width: 44px; height: 13px; top: -7px;"></div>
+                <div class="aspect-[3/4] bg-[#F1ECE2] overflow-hidden relative">
+                  <img id="p1-cover-img" src="images/cover.jpg" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
+                  <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[10px] font-medium">Đổi ảnh</div>
+                </div>
+                <p class="font-handwritten text-sm text-[#23201D] mt-1.5 text-center leading-none">Class of 2026</p>
+              </div>
+              <input type="file" id="file-p1-cover" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p1-cover-img', 'saved_p1_cover', 'cover.jpg')">
+            </div>
+
+            <div class="space-y-2 text-center sm:text-left pt-1">
+              <p class="text-[13px] text-[#5E584F] leading-relaxed">
+                Thân gửi bạn bè và những người thương mến,
+              </p>
+              <p class="text-[13px] text-[#5E584F] leading-relaxed">
+                Bốn năm đại học sắp khép lại bằng một buổi sáng thật đẹp. Mời bạn đến chung vui và chụp cùng <strong class="text-[#23201D] font-semibold" id="disp-her-name">Nguyễn Ngọc Phụng</strong> vài tấm ảnh kỷ niệm trong ngày lễ trao bằng nhé.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-3">
+            <div id="tear-track" class="relative w-full h-11 bg-[#EFE9DD] border border-dashed border-[#B5A998] rounded-sm overflow-hidden select-none flex items-center" style="touch-action: none;">
+              <!-- Vệt giấy đã xé -->
+              <div id="tear-progress" class="absolute inset-y-0 left-0 bg-[#E4DCCE] w-0 pointer-events-none"></div>
+              
+              <!-- Chữ hướng dẫn ở giữa -->
+              <div id="tear-hint" class="w-full text-center text-[11px] font-medium text-[#6B645A] tracking-wide pointer-events-none pl-8 flex items-center justify-center gap-1.5">
+                <span>Kéo tại đây để mở thiệp &amp; nghe nhạc</span>
+                <span class="animate-nudge inline-block text-[#8C3B43]">→</span>
+              </div>
+
+              <!-- Núm giấy kéo -->
+              <div id="tear-handle" class="absolute left-1 top-1 bottom-1 w-10 bg-[#23201D] text-[#FCFBF7] rounded-xs flex items-center justify-center cursor-grab active:cursor-grabbing shadow-xs z-10" title="Giữ và kéo sang phải">
+                <svg class="w-4 h-4 animate-nudge pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THIỆP BÊN TRONG KHI ĐÃ MỞ -->
+      <div id="envelope-opened" class="hidden paper-sheet p-2.5 sm:p-3 relative">
+        <div class="washi-tape"></div>
+
+        <div class="inner-frame p-5 sm:p-7 text-left">
+          <div class="text-center pb-4 mb-5 border-b border-[#EAE3D5]">
+            <span class="meta-tag block mb-1 text-[#8C3B43]">Trân Trọng Kính Mời</span>
+            <h2 class="text-2xl sm:text-3xl font-serif-luxury font-semibold text-[#23201D]">Lễ Trao Bằng Cử Nhân</h2>
+            <p class="font-handwritten text-3xl text-[#8C3B43] mt-1" id="opened-name">Nguyễn Ngọc Phụng</p>
+          </div>
+
+          <div class="space-y-3.5 text-xs text-[#5E584F]">
+            <div class="grid grid-cols-[78px_1fr] gap-2 items-baseline">
+              <span class="meta-tag text-[9px]">Thời gian</span>
+              <div>
+                <strong class="text-[#23201D] block text-[13px] font-semibold" id="disp-date">08:00 — Thứ Bảy, 18/07/2026</strong>
+                <span class="text-[11px] text-[#8C857B]">Đến sớm một chút để tụi mình chụp ảnh thong thả nha.</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-[78px_1fr] gap-2 items-baseline pt-2 border-t border-[#F2ECE1]">
+              <span class="meta-tag text-[9px]">Địa điểm</span>
+              <div>
+                <strong class="text-[#23201D] block text-xs font-semibold" id="disp-hall">Hội trường lớn — Đại học Ngân hàng TP.HCM</strong>
+                <span class="text-[11px] text-[#8C857B]" id="disp-addr">56 Hoàng Diệu 2, Linh Chiểu, TP. Thủ Đức, TP.HCM</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-[78px_1fr] gap-2 items-baseline pt-2 border-t border-[#F2ECE1]">
+              <span class="meta-tag text-[9px]">Ngành học</span>
+              <div>
+                <strong class="text-[#23201D] block text-xs font-semibold" id="disp-major">Cử nhân Kế toán</strong>
+                <span class="text-[11px] text-[#8C857B] italic">“Bảng cân đối có thể lệch, chứ ngày này thì chắc chắn có mặt.”</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-[78px_1fr] gap-2 items-center pt-2.5 border-t border-[#F2ECE1]">
+              <span class="meta-tag text-[9px]">Trang phục</span>
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-3.5 h-3.5 rounded-full bg-white border border-[#D5CCC0]" title="Trắng"></span>
+                <span class="inline-block w-3.5 h-3.5 rounded-full bg-[#EFE8DD] border border-[#D5CCC0]" title="Kem / Be"></span>
+                <span class="inline-block w-3.5 h-3.5 rounded-full bg-[#DFCCCC] border border-[#D5CCC0]" title="Hồng đất"></span>
+                <span class="text-[11px] text-[#8C857B]">Trắng, kem hoặc gam màu nhẹ</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 mt-5 border-t border-[#EAE3D5] flex gap-2.5">
+            <a id="btn-maps" href="https://maps.google.com" target="_blank" class="flex-1 py-2 text-center rounded-sm btn-light text-xs font-medium flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#5E584F]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span>Xem bản đồ</span>
+            </a>
+            <button onclick="addToCalendar()" class="flex-1 py-2 text-center rounded-sm btn-light text-xs font-medium flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#5E584F]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span>Lưu vào lịch</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pb-3">
+      <button onclick="setPage(2)" class="px-5 py-2 rounded-sm btn-dark text-xs font-medium flex items-center gap-2">
+        <span>Mở nhật ký 4 năm</span>
+        <span>→</span>
+      </button>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       TRANG 2: NHẬT KÝ PHẦN 1 — BỐ CỤC TẠP CHÍ (1 ẢNH LỚN + 2 ẢNH NHỎ + GHI CHÚ)
+       ============================================================ -->
+  <section id="page-2" class="slide-page">
+    
+    <div class="max-w-3xl w-full mx-auto my-auto">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#DDD5C7] pb-2.5 mb-4 gap-1">
+        <div>
+          <span class="meta-tag block">Chương 01 — Giảng đường</span>
+          <h2 class="text-2xl sm:text-3xl font-serif-luxury font-semibold text-[#23201D]">Thuở bỡ ngỡ &amp; những đêm gõ Casio</h2>
+        </div>
+        <p class="text-[11px] text-[#8C857B]" id="p2-hint-guest">Chạm vào ảnh để xem rõ hơn</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+        
+        <!-- Ảnh chính bên trái -->
+        <div class="md:col-span-5">
+          <div class="photo-frame p-2.5 pb-3 relative -rotate-1 cursor-pointer" onclick="handlePhotoClick('p2-img-1', 'file-p2-1', 'Ngày đầu nhập học')">
+            <div class="washi-tape"></div>
+            <div class="aspect-[4/5] bg-[#F1ECE2] overflow-hidden relative">
+              <img id="p2-img-1" src="images/nam1.jpg" onerror="this.src='https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=500&q=80'" class="w-full h-full object-cover">
+              <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+            </div>
+            <div class="flex justify-between items-baseline mt-2 px-0.5">
+              <p class="font-handwritten text-lg text-[#23201D] leading-none">Ngày đầu nhập học</p>
+              <span class="text-[10px] text-[#8C857B]">2022</span>
+            </div>
+          </div>
+          <input type="file" id="file-p2-1" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p2-img-1', 'saved_p2_1', 'nam1.jpg')">
+        </div>
+
+        <!-- Cột phải: 2 ảnh nhỏ + 2 đoạn ghi chú -->
+        <div class="md:col-span-7 flex flex-col gap-3.5">
+          <div class="grid grid-cols-2 gap-3.5">
+            <div class="photo-frame p-2 pb-2.5 relative rotate-1 cursor-pointer" onclick="handlePhotoClick('p2-img-2', 'file-p2-2', 'Góc tự học quen thuộc')">
+              <div class="aspect-square bg-[#F1ECE2] overflow-hidden relative">
+                <img id="p2-img-2" src="images/nam2.jpg" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
+                <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+              </div>
+              <p class="font-handwritten text-base text-[#23201D] mt-1.5 leading-none">Góc tự học quen thuộc</p>
+            </div>
+            <input type="file" id="file-p2-2" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p2-img-2', 'saved_p2_2', 'nam2.jpg')">
+
+            <div class="photo-frame p-2 pb-2.5 relative -rotate-1 cursor-pointer" onclick="handlePhotoClick('p2-img-3', 'file-p2-3', 'Tan học chiều muộn')">
+              <div class="aspect-square bg-[#F1ECE2] overflow-hidden relative">
+                <img id="p2-img-3" src="images/nam3.jpg" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
+                <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+              </div>
+              <p class="font-handwritten text-base text-[#23201D] mt-1.5 leading-none">Tan học chiều muộn</p>
+            </div>
+            <input type="file" id="file-p2-3" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p2-img-3', 'saved_p2_3', 'nam3.jpg')">
+          </div>
+
+          <div class="paper-sheet p-4 text-xs text-[#5E584F] space-y-2.5">
+            <div>
+              <span class="text-[#8C3B43] font-semibold block mb-0.5">Năm nhất — Tiết học 7 giờ sáng</span>
+              <p class="leading-relaxed">Lần đầu làm quen với Nợ và Có, đầu óc quay cuồng với mấy bảng định khoản dài dằng dặc nhưng ra chơi vẫn rủ nhau đi ăn vặt đều.</p>
+            </div>
+            <div class="pt-2 border-t border-[#EAE3D5]">
+              <span class="text-[#8C3B43] font-semibold block mb-0.5">Năm hai — Tiếng gõ máy tính Casio</span>
+              <p class="leading-relaxed">Có những tối bảng cân đối lệch đúng vài nghìn đồng, ngồi dò từng dòng đến khuya mà tìm ra xong chỉ biết bật cười.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="flex justify-between items-center max-w-3xl w-full pb-3">
+      <button onclick="setPage(1)" class="px-4 py-2 rounded-sm btn-light text-xs font-medium">
+        ← Thư mời
+      </button>
+      <button onclick="setPage(3)" class="px-5 py-2 rounded-sm btn-dark text-xs font-medium">
+        Tiếp theo: Mùa ra trường →
+      </button>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       TRANG 3: NHẬT KÝ PHẦN 2 — MÙA THỰC TẬP & TỐT NGHIỆP
+       ============================================================ -->
+  <section id="page-3" class="slide-page">
+    
+    <div class="max-w-3xl w-full mx-auto my-auto">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#DDD5C7] pb-2.5 mb-4 gap-1">
+        <div>
+          <span class="meta-tag block">Chương 02 — Trưởng thành</span>
+          <h2 class="text-2xl sm:text-3xl font-serif-luxury font-semibold text-[#23201D]">Mùa thực tập &amp; ngày nhận bằng</h2>
+        </div>
+        <p class="text-[11px] text-[#8C857B]">Chặng đường cuối cùng trước khi ra trường</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        
+        <!-- Cột trái: 2 ảnh nhỏ + lời nhắn trích dẫn -->
+        <div class="md:col-span-7 flex flex-col gap-3.5 order-2 md:order-1">
+          <div class="paper-sheet p-4 sm:p-5 text-left relative">
+            <span class="font-serif-luxury text-4xl text-[#D5CCC0] leading-none block mb-1">“</span>
+            <p class="font-serif-luxury italic text-xl sm:text-2xl text-[#23201D] leading-snug" id="disp-quote">
+              Chúc mừng em bé! 4 năm vất vả rồi, hôm nay em là cô gái rực rỡ nhất.
+            </p>
+            <p class="text-[11px] text-[#8C857B] mt-2.5">— Dù ngoài kia có nhiều con số đau đầu thế nào, về nhà vẫn luôn có anh.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3.5">
+            <div class="photo-frame p-2 pb-2.5 relative -rotate-1 cursor-pointer" onclick="handlePhotoClick('p3-img-1', 'file-p3-1', 'Kỳ thực tập đầu tiên')">
+              <div class="aspect-[4/3] bg-[#F1ECE2] overflow-hidden relative">
+                <img id="p3-img-1" src="images/thuctap.jpg" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
+                <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+              </div>
+              <p class="font-handwritten text-base text-[#23201D] mt-1.5 leading-none">Kỳ thực tập đầu tiên</p>
+            </div>
+            <input type="file" id="file-p3-1" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p3-img-1', 'saved_p3_1', 'thuctap.jpg')">
+
+            <div class="photo-frame p-2 pb-2.5 relative rotate-1 cursor-pointer" onclick="handlePhotoClick('p3-img-2', 'file-p3-2', 'Xong xuôi khóa luận')">
+              <div class="aspect-[4/3] bg-[#F1ECE2] overflow-hidden relative">
+                <img id="p3-img-2" src="images/khoaluan.jpg" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
+                <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+              </div>
+              <p class="font-handwritten text-base text-[#23201D] mt-1.5 leading-none">Xong xuôi khóa luận</p>
+            </div>
+            <input type="file" id="file-p3-2" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p3-img-2', 'saved_p3_2', 'khoaluan.jpg')">
+          </div>
+        </div>
+
+        <!-- Cột phải: Ảnh chân dung nổi bật -->
+        <div class="md:col-span-5 order-1 md:order-2">
+          <div class="photo-frame p-2.5 pb-3.5 relative rotate-1 cursor-pointer" onclick="handlePhotoClick('p3-img-3', 'file-p3-3', 'Tân cử nhân 2026')">
+            <div class="washi-tape"></div>
+            <div class="aspect-[4/5] bg-[#F1ECE2] overflow-hidden relative">
+              <img id="p3-img-3" src="images/totnghiep.jpg" onerror="this.src='https://images.unsplash.com/photo-1535982330050-f1c2fb79ff78?auto=format&fit=crop&w=500&q=80'" class="w-full h-full object-cover">
+              <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+            </div>
+            <div class="flex justify-between items-baseline mt-2 px-0.5">
+              <p class="font-handwritten text-lg text-[#23201D] leading-none font-semibold">Tân cử nhân</p>
+              <span class="text-[10px] text-[#8C3B43] font-medium">2026</span>
+            </div>
+          </div>
+          <input type="file" id="file-p3-3" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p3-img-3', 'saved_p3_3', 'totnghiep.jpg')">
+        </div>
+
+      </div>
+    </div>
+
+    <div class="flex justify-between items-center max-w-3xl w-full pb-3">
+      <button onclick="setPage(2)" class="px-4 py-2 rounded-sm btn-light text-xs font-medium">
+        ← Năm nhất &amp; hai
+      </button>
+      <button onclick="setPage(4)" class="px-5 py-2 rounded-sm btn-dark text-xs font-medium">
+        Xem góc ảnh nhỏ →
+      </button>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       TRANG 4: ALBUM ĐỜI THƯỜNG & MỘT VÀI GHI CHÚ NHỎ
+       ============================================================ -->
+  <section id="page-4" class="slide-page">
+    
+    <div class="max-w-3xl w-full mx-auto my-auto">
+      
+      <div class="text-center mb-5">
+        <span class="meta-tag block mb-1">Khoảnh khắc đời thường</span>
+        <h2 class="text-2xl sm:text-3xl font-serif-luxury font-semibold text-[#23201D]">Những bức ảnh để dành</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+        <div class="photo-frame p-2.5 pb-4 relative -rotate-1 cursor-pointer" onclick="handlePhotoClick('preview-gallery-1', 'file-gallery-1', 'Nắng chiều')">
+          <div class="washi-tape"></div>
+          <div class="aspect-square bg-[#F1ECE2] overflow-hidden relative">
+            <img id="preview-gallery-1" src="images/gallery1.jpg" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
+            <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+          </div>
+          <p class="font-handwritten text-lg text-[#23201D] mt-2 text-center leading-none">Nắng chiều</p>
+        </div>
+        <input type="file" id="file-gallery-1" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'preview-gallery-1', 'grad_gallery_1', 'gallery1.jpg')">
+
+        <div class="photo-frame p-2.5 pb-4 relative rotate-1 cursor-pointer" onclick="handlePhotoClick('preview-gallery-2', 'file-gallery-2', 'Hoa và nụ cười')">
+          <div class="washi-tape"></div>
+          <div class="aspect-square bg-[#F1ECE2] overflow-hidden relative">
+            <img id="preview-gallery-2" src="images/gallery2.jpg" onerror="this.src='https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
+            <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+          </div>
+          <p class="font-handwritten text-lg text-[#23201D] mt-2 text-center leading-none">Hoa và nụ cười</p>
+        </div>
+        <input type="file" id="file-gallery-2" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'preview-gallery-2', 'grad_gallery_2', 'gallery2.jpg')">
+
+        <div class="photo-frame p-2.5 pb-4 relative -rotate-2 cursor-pointer" onclick="handlePhotoClick('preview-gallery-3', 'file-gallery-3', 'Những buổi đi chơi')">
+          <div class="washi-tape"></div>
+          <div class="aspect-square bg-[#F1ECE2] overflow-hidden relative">
+            <img id="preview-gallery-3" src="images/gallery3.jpg" onerror="this.src='https://images.unsplash.com/photo-1535982330050-f1c2fb79ff78?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
+            <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+          </div>
+          <p class="font-handwritten text-lg text-[#23201D] mt-2 text-center leading-none">Những buổi đi chơi</p>
+        </div>
+        <input type="file" id="file-gallery-3" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'preview-gallery-3', 'grad_gallery_3', 'gallery3.jpg')">
+      </div>
+
+      <!-- Tờ giấy kẻ ngang ghi chú nhỏ -->
+      <div class="lined-paper border border-[#DDD5C7] px-5 py-3 max-w-xl mx-auto text-xs text-[#5E584F] shadow-2xs">
+        <span class="meta-tag block text-[#8C3B43] leading-[28px]">Vài điều nhỏ về cô gái này</span>
+        <p>1. Học kế toán cân đối tiền tỷ nhưng thỉnh thoảng vẫn quên chìa khóa xe.</p>
+        <p>2. Cứ chạy deadline căng thẳng là phải có một ly trà sữa 0% đường mới chịu.</p>
+        <p>3. Luôn nhiệt tình với bạn bè và hay cười nhất mỗi khi được ăn ngon.</p>
+      </div>
+
+    </div>
+
+    <div class="flex justify-between items-center max-w-3xl w-full pb-3">
+      <button onclick="setPage(3)" class="px-4 py-2 rounded-sm btn-light text-xs font-medium">
+        ← Mùa ra trường
+      </button>
+      <button onclick="setPage(5)" class="px-5 py-2 rounded-sm btn-dark text-xs font-medium">
+        Viết lời chúc →
+      </button>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       TRANG 5: VIẾT LƯU BÚT GỬI CÔ ẤY
+       ============================================================ -->
+  <section id="page-5" class="slide-page">
+    
+    <div class="max-w-md w-full mx-auto my-auto text-left">
+      
+      <div class="text-center mb-3.5">
+        <span class="meta-tag block mb-1">Sổ Ký Tên</span>
+        <h2 class="text-2xl sm:text-3xl font-serif-luxury font-semibold text-[#23201D]">Gửi một lời nhắn nhỏ</h2>
+        <p class="text-xs text-[#8C857B] mt-0.5">Để lại vài dòng chúc mừng hoặc một tấm ảnh chụp chung nhé</p>
+      </div>
+
+      <div class="paper-sheet p-5 sm:p-6">
+        <form onsubmit="handleNoteSubmit(event)" class="space-y-3.5 text-xs">
+          <div>
+            <label class="block font-medium text-[#23201D] mb-1">Tên của bạn</label>
+            <input type="text" id="input-author" required placeholder="Tên hoặc biệt danh quen thuộc..." class="w-full px-3 py-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D] text-xs transition-colors">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-medium text-[#23201D] mb-1">Bạn là</label>
+              <select id="input-role" class="w-full px-3 py-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D] text-xs transition-colors">
+                <option value="Bạn thân">Bạn thân</option>
+                <option value="Bạn cùng lớp">Bạn cùng lớp</option>
+                <option value="Gia đình">Gia đình</option>
+                <option value="Đồng nghiệp">Đồng nghiệp</option>
+                <option value="Người yêu">Người yêu</option>
+                <option value="Bạn bè">Bạn bè</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-medium text-[#23201D] mb-1">Màu giấy</label>
+              <div class="flex items-center gap-2 pt-1">
+                <label class="cursor-pointer">
+                  <input type="radio" name="note-color" value="#FFFBEA" checked class="peer sr-only">
+                  <span class="w-6 h-6 rounded-xs bg-[#FFFBEA] border border-[#D5CCC0] peer-checked:border-[#23201D] peer-checked:ring-1 peer-checked:ring-[#23201D] block" title="Vàng nhạt"></span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="note-color" value="#F9F6F0" class="peer sr-only">
+                  <span class="w-6 h-6 rounded-xs bg-[#F9F6F0] border border-[#D5CCC0] peer-checked:border-[#23201D] peer-checked:ring-1 peer-checked:ring-[#23201D] block" title="Trắng ngà"></span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="note-color" value="#F5EFE6" class="peer sr-only">
+                  <span class="w-6 h-6 rounded-xs bg-[#F5EFE6] border border-[#D5CCC0] peer-checked:border-[#23201D] peer-checked:ring-1 peer-checked:ring-[#23201D] block" title="Be mộc"></span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="note-color" value="#EAEFEA" class="peer sr-only">
+                  <span class="w-6 h-6 rounded-xs bg-[#EAEFEA] border border-[#D5CCC0] peer-checked:border-[#23201D] peer-checked:ring-1 peer-checked:ring-[#23201D] block" title="Xanh nhạt"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-medium text-[#23201D] mb-1">Lời chúc</label>
+            <textarea id="input-message" required rows="3" placeholder="Chúc mừng cậu tốt nghiệp nhé..." class="w-full p-2.5 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D] leading-relaxed text-xs transition-colors"></textarea>
+          </div>
+
+          <div>
+            <label class="block font-medium text-[#23201D] mb-1">Ảnh kỷ niệm đính kèm (nếu có)</label>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="document.getElementById('input-note-photo').click()" class="px-3 py-1.5 rounded-sm btn-light text-xs flex items-center gap-1.5 shrink-0">
+                <svg class="w-3.5 h-3.5 text-[#5E584F]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Chọn ảnh từ máy</span>
+              </button>
+              <input type="file" id="input-note-photo" accept="image/*" class="hidden" onchange="previewNotePhoto(event)">
+              
+              <div id="note-photo-preview-wrap" class="hidden flex items-center gap-2">
+                <img id="note-photo-preview" src="" class="w-9 h-9 object-cover rounded-xs border border-[#D5CCC0]">
+                <button type="button" onclick="clearNotePhoto()" class="text-[11px] text-[#8C3B43] hover:underline">Bỏ chọn</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-submit-note" type="submit" class="w-full py-2.5 rounded-sm btn-dark font-medium text-xs mt-1">
+            Dán vào sổ lưu bút
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="flex justify-between items-center max-w-md w-full pb-3">
+      <button onclick="setPage(4)" class="px-4 py-2 rounded-sm btn-light text-xs font-medium">
+        ← Góc ảnh
+      </button>
+      <button onclick="setPage(6)" class="px-5 py-2 rounded-sm btn-light text-xs font-medium">
+        Xem sổ lưu bút →
+      </button>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       TRANG 6: SỔ LƯU BÚT CỦA MỌI NGƯỜI
+       ============================================================ -->
+  <section id="page-6" class="slide-page">
+    
+    <div class="max-w-3xl w-full mx-auto my-auto flex flex-col justify-between h-full py-1">
+      
+      <div class="text-center mb-3">
+        <span class="meta-tag block mb-1">Trang Cuối</span>
+        <h2 class="text-2xl sm:text-3xl font-serif-luxury font-semibold text-[#23201D]">Sổ Lưu Bút Tốt Nghiệp</h2>
+        <p class="text-xs text-[#8C857B]">Hiện có <span id="total-notes" class="font-semibold text-[#8C3B43]">0</span> lời nhắn được gửi lại</p>
+      </div>
+
+      <div class="paper-sheet p-4 sm:p-5 flex-1 overflow-y-auto max-h-[58vh]">
+        <div id="notes-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+          <!-- Render dynamic note cards -->
+        </div>
+      </div>
+
+      <div class="pt-3 flex justify-between items-center pb-3">
+        <button onclick="setPage(5)" class="px-4 py-2 rounded-sm btn-light text-xs font-medium">
+          + Viết thêm lời nhắn
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button onclick="copyCurrentLink()" class="px-4 py-2 rounded-sm btn-dark text-xs font-medium">
+            <span id="copy-status">Sao chép link thiệp</span>
+          </button>
+          <button onclick="setPage(1)" class="px-3.5 py-2 rounded-sm btn-light text-xs font-medium">
+            Về đầu
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       MODAL XEM ẢNH LỚN (LIGHTBOX)
+       ============================================================ -->
+  <div id="modal-lightbox" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer" onclick="closeLightbox()">
+    <div class="relative max-w-lg w-full bg-[#FCFBF7] p-3 border border-[#DDD5C7] shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute top-4 right-4 w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black transition-colors text-xs z-10">✕</button>
+      <div class="aspect-[4/5] bg-[#F1ECE2] overflow-hidden flex items-center justify-center">
+        <img id="lightbox-img" src="" class="w-full h-full object-contain">
+      </div>
+      <p id="lightbox-caption" class="font-handwritten text-xl text-center text-[#23201D] mt-2.5 mb-0.5"></p>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       MODAL SỬA THÔNG TIN ĐẦY ĐỦ (ADMIN)
+       ============================================================ -->
+  <div id="modal-edit" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="paper-sheet max-w-md w-full p-6 text-xs max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="flex justify-between items-center pb-2.5 mb-3 border-b border-[#EAE3D5]">
+        <div>
+          <h3 class="font-serif-luxury font-semibold text-xl text-[#23201D]">Chỉnh sửa thông tin thiệp</h3>
+          <p class="text-[11px] text-[#8C857B]">Chế độ quản trị dành cho chủ thiệp</p>
+        </div>
+        <button onclick="closeEditModal()" class="w-7 h-7 rounded-sm bg-[#F1ECE2] text-[#5E584F] hover:bg-[#E5DEC9] flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block font-medium text-[#23201D] mb-0.5">Tên cô ấy</label>
+          <input type="text" id="edit-name" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
+        </div>
+
+        <div>
+          <label class="block font-medium text-[#23201D] mb-0.5">Chuyên ngành</label>
+          <input type="text" id="edit-major" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
+        </div>
+
+        <div>
+          <label class="block font-medium text-[#23201D] mb-0.5">Trường Đại học</label>
+          <input type="text" id="edit-school" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
+        </div>
+
+        <div>
+          <label class="block font-medium text-[#23201D] mb-0.5">Hội trường / Phòng</label>
+          <input type="text" id="edit-hall" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
+        </div>
+
+        <div>
+          <label class="block font-medium text-[#23201D] mb-0.5">Địa chỉ</label>
+          <input type="text" id="edit-addr" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
+        </div>
+
+        <div>
+          <label class="block font-medium text-[#23201D] mb-0.5">Ngày giờ tốt nghiệp</label>
+          <input type="datetime-local" id="edit-date" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
+        </div>
+
+        <div>
+          <label class="block font-medium text-[#23201D] mb-0.5">Lời nhắn riêng</label>
+          <textarea id="edit-quote" rows="2" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]"></textarea>
+        </div>
+
+        <div class="pt-2 border-t border-[#EAE3D5] space-y-1.5">
+          <label class="block font-medium text-[#23201D] mb-0.5">Bài hát nền (YouTube Link hoặc ID)</label>
+          <input type="text" id="edit-yt-id" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] text-xs font-mono">
+        </div>
+
+        <div>
+          <label class="block font-medium text-[#23201D] mb-0.5">Mã PIN quản trị viên</label>
+          <input type="text" id="edit-pin" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] text-xs font-mono">
+        </div>
+
+        <!-- CẤU HÌNH SUPABASE -->
+        <div class="pt-3 border-t border-[#EAE3D5] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-[#23201D]">Kết nối Supabase Realtime</span>
+            <span id="supabase-modal-badge" class="text-[10px] px-2 py-0.5 rounded-xs bg-gray-100 text-gray-600">Chưa kết nối</span>
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-[#8C857B] mb-0.5">Supabase Project URL</label>
+            <input type="text" id="edit-sb-url" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] text-xs font-mono">
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-[#8C857B] mb-0.5">Supabase Publishable / Anon Key</label>
+            <input type="text" id="edit-sb-key" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] text-xs font-mono">
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-[#EAE3D5] space-y-2">
+        <div class="flex gap-2">
+          <button onclick="previewEditData()" class="flex-1 py-2 rounded-sm btn-light text-xs font-medium">
+            Xem trước
+          </button>
+          <button onclick="saveEditData()" class="flex-1 py-2 rounded-sm btn-dark text-xs font-medium">
+            Lưu thay đổi
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between pt-1 text-[11px] text-[#8C857B]">
+          <button type="button" onclick="exportDataJson()" class="hover:text-[#23201D] underline">
+            Xuất data.json
+          </button>
+          <label class="cursor-pointer hover:text-[#23201D] underline">
+            Nạp từ data.json
+            <input type="file" accept=".json" class="hidden" onchange="importDataJson(event)">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+    const DEFAULT_DATA = {
+      name: 'Nguyễn Ngọc Phụng',
+      major: 'Cử nhân Kế toán',
+      school: 'Đại học Ngân hàng TP.HCM (HUB)',
+      hall: 'Hội trường lớn — Cơ sở Thủ Đức',
+      addr: '56 Hoàng Diệu 2, Linh Chiểu, TP. Thủ Đức, TP.HCM',
+      date: '2026-07-18T08:00',
+      quote: 'Chúc mừng em bé! 4 năm vất vả rồi, hôm nay em là cô gái rực rỡ nhất ❤️',
+      adminPin: '1234',
+      supabaseUrl: '',
+      supabaseAnonKey: '',
+      youtubeId: '6Lrb6Yf21m8',
+      songTitle: 'A Little Dream of Me'
+    };
+
+    let inviteData = { ...DEFAULT_DATA };
+    let isAdmin = false;
+    let stampClickCount = 0;
+    let supabaseClient = null;
+    let realtimeChannel = null;
+
+    let ytPlayer = null;
+    let ytReady = false;
+    let isMusicPlaying = false;
+    let toastTimer = null;
+
+    const DEFAULT_NOTES = [
+      {
+        id: '1',
+        author: 'Tuấn',
+        role: 'Người yêu',
+        color: '#FFFBEA',
+        message: 'Tự hào về em nhất. 4 năm qua vất vả rồi, hôm nay tận hưởng trọn vẹn nhé.',
+        photo: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80'
+      },
+      {
+        id: '2',
+        author: 'Lan Anh',
+        role: 'Bạn thân',
+        color: '#F9F6F0',
+        message: 'Chúc mừng mày chính thức xong 4 năm ở HUB! Mau đi làm rồi khao tao bữa lẩu nha.'
+      },
+      {
+        id: '3',
+        author: 'Team Kế Toán 02',
+        role: 'Bạn cùng lớp',
+        color: '#EAEFEA',
+        message: 'Chúc tân cử nhân sau này ra trường cân đối số nào chuẩn số đó và luôn giữ nụ cười tươi!'
+      }
+    ];
+
+    let userNotes = [];
+    let curPage = 1;
+    let torn = false;
+    let currentNotePhotoFile = null;
+    let currentNotePhotoBase64 = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAdminPermission();
+      initDataSource();
+      restoreSavedPhotos();
+      initTearSlider();
+    });
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-msg');
+      if (!box || !text) return;
+      text.innerText = msg;
+      box.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0');
+      }, 2600);
+    }
+
+    // 1. YOUTUBE PLAYER
+    window.onYouTubeIframeAPIReady = function() {
+      const vid = extractYouTubeId(inviteData.youtubeId) || '6Lrb6Yf21m8';
+      ytPlayer = new YT.Player('youtube-player', {
+        height: '1',
+        width: '1',
+        videoId: vid,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          loop: 1,
+          playlist: vid,
+          playsinline: 1
+        },
+        events: {
+          onReady: function() {
+            ytReady = true;
+          },
+          onStateChange: function(event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+              setMusicUIState(true);
+            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+              setMusicUIState(false);
+            }
+          }
+        }
+      });
+    };
+
+    function extractYouTubeId(input) {
+      if (!input) return '6Lrb6Yf21m8';
+      const clean = input.trim();
+      const match = clean.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
+      return match ? match[1] : clean;
+    }
+
+    // 2. ĐIỀU KHIỂN NHẠC
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        pauseAudio();
+      } else {
+        playAudio();
+      }
+    }
+
+    function playAudio() {
+      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        ytPlayer.playVideo();
+        setMusicUIState(true);
+      } else {
+        const audio = document.getElementById('bg-audio');
+        if (audio) {
+          audio.play().then(() => setMusicUIState(true)).catch(() => {});
+        }
+      }
+    }
+
+    function pauseAudio() {
+      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+        ytPlayer.pauseVideo();
+      }
+      const audio = document.getElementById('bg-audio');
+      if (audio) audio.pause();
+      setMusicUIState(false);
+    }
+
+    function setMusicUIState(playing) {
+      isMusicPlaying = playing;
+      const label = document.getElementById('music-label');
+      const bars = document.getElementById('music-indicator');
+      if (playing) {
+        if (label) label.innerText = 'Đang phát: A Little Dream of Me';
+        if (bars) bars.classList.add('playing');
+      } else {
+        if (label) label.innerText = 'A Little Dream of Me';
+        if (bars) bars.classList.remove('playing');
+      }
+    }
+
+    // 3. NGUỒN DỮ LIỆU & SUPABASE
+    async function initDataSource() {
+      try {
+        const resp = await fetch('data.json');
+        if (resp.ok) {
+          const remoteData = await resp.json();
+          inviteData = Object.assign({}, DEFAULT_DATA, remoteData);
+        }
+      } catch (e) {
+        const saved = localStorage.getItem('grad_invite_details');
+        if (saved) {
+          try { inviteData = Object.assign({}, DEFAULT_DATA, JSON.parse(saved)); } catch(err){}
+        }
+      }
+
+      applyDataToDOM();
+      setupSupabaseClient();
+    }
+
+    function setupSupabaseClient() {
+      let url = (inviteData.supabaseUrl || '').trim().replace(/\/rest\/v1\/?$/, '').replace(/\/$/, '');
+      const key = (inviteData.supabaseAnonKey || '').trim();
+
+      const dot = document.getElementById('realtime-dot');
+      const text = document.getElementById('realtime-text');
+      const badge = document.getElementById('supabase-modal-badge');
+
+      if (url && key && window.supabase && window.supabase.createClient) {
+        try {
+          supabaseClient = window.supabase.createClient(url, key);
+          
+          if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-600';
+          if (text) text.innerText = 'Cloud Sync';
+          if (badge) {
+            badge.innerText = 'Đã kết nối';
+            badge.className = 'text-[10px] px-2 py-0.5 rounded-xs bg-emerald-100 text-emerald-800 font-medium';
+          }
+
+          fetchNotesFromSupabase();
+          listenRealtimeChanges();
+          return;
+        } catch (e) {
+          console.warn('Lỗi kết nối Supabase:', e);
+        }
+      }
+
+      if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+      if (text) text.innerText = 'Local';
+      if (badge) {
+        badge.innerText = 'Chưa kết nối';
+        badge.className = 'text-[10px] px-2 py-0.5 rounded-xs bg-gray-100 text-gray-600';
+      }
+      loadNotesFromLocalStorage();
+    }
+
+    async function fetchNotesFromSupabase() {
+      if (!supabaseClient) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from('wishes')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        if (data && data.length > 0) {
+          userNotes = data.map(item => ({
+            id: item.id,
+            author: item.author,
+            role: item.role,
+            message: item.message,
+            color: item.color,
+            photo: item.photo_url
+          }));
+          renderNotes();
+        } else {
+          userNotes = [...DEFAULT_NOTES];
+          renderNotes();
+        }
+      } catch (err) {
+        console.warn('Không tải được từ Supabase, nạp từ local:', err);
+        loadNotesFromLocalStorage();
+      }
+    }
+
+    function listenRealtimeChanges() {
+      if (!supabaseClient) return;
+      if (realtimeChannel) supabaseClient.removeChannel(realtimeChannel);
+
+      realtimeChannel = supabaseClient
+        .channel('public:wishes')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'wishes' }, () => {
+          fetchNotesFromSupabase();
+        })
+        .subscribe();
+    }
+
+    function loadNotesFromLocalStorage() {
+      const saved = localStorage.getItem('grad_paper_notes');
+      if (saved) {
+        try { userNotes = JSON.parse(saved); } catch(e) { userNotes = [...DEFAULT_NOTES]; }
+      } else {
+        userNotes = [...DEFAULT_NOTES];
+      }
+      renderNotes();
+    }
+
+    function saveNotesToLocalStorage() {
+      localStorage.setItem('grad_paper_notes', JSON.stringify(userNotes));
+    }
+
+    // 4. GỬI LỜI CHÚC
+    async function handleNoteSubmit(e) {
+      e.preventDefault();
+      const author = document.getElementById('input-author').value.trim();
+      const role = document.getElementById('input-role').value;
+      const message = document.getElementById('input-message').value.trim();
+      const colorInput = document.querySelector('input[name="note-color"]:checked');
+      const color = colorInput ? colorInput.value : '#FFFBEA';
+
+      if (!author || !message) return;
+
+      const submitBtn = document.getElementById('btn-submit-note');
+      submitBtn.disabled = true;
+      submitBtn.innerText = 'Đang gửi lời chúc...';
+
+      let finalPhotoUrl = currentNotePhotoBase64 || null;
+
+      if (supabaseClient && currentNotePhotoFile) {
+        try {
+          const fileExt = currentNotePhotoFile.name.split('.').pop() || 'jpg';
+          const fileName = `wish_${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
+
+          const { data: uploadData, error: uploadError } = await supabaseClient
+            .storage
+            .from('guestbook-photos')
+            .upload(fileName, currentNotePhotoFile, { cacheControl: '3600', upsert: true });
+
+          if (!uploadError && uploadData) {
+            const { data: publicData } = supabaseClient
+              .storage
+              .from('guestbook-photos')
+              .getPublicUrl(fileName);
+
+            if (publicData && publicData.publicUrl) {
+              finalPhotoUrl = publicData.publicUrl;
+            }
+          }
+        } catch (uploadErr) {
+          console.warn('Lỗi tải ảnh lên Supabase Storage:', uploadErr);
+        }
+      }
+
+      if (supabaseClient) {
+        try {
+          const { error: insertError } = await supabaseClient
+            .from('wishes')
+            .insert([{
+              author,
+              role,
+              message,
+              color,
+              photo_url: finalPhotoUrl
+            }]);
+
+          if (insertError) throw insertError;
+          await fetchNotesFromSupabase();
+        } catch (dbErr) {
+          console.warn('Lỗi insert Supabase, lưu local:', dbErr);
+          saveNoteLocal(author, role, message, color, finalPhotoUrl);
+        }
+      } else {
+        saveNoteLocal(author, role, message, color, finalPhotoUrl);
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.innerText = 'Dán vào sổ lưu bút';
+
+      document.getElementById('input-message').value = '';
+      clearNotePhoto();
+      showToast('Đã dán lời chúc vào sổ lưu bút');
+      setTimeout(() => setPage(6), 300);
+    }
+
+    function saveNoteLocal(author, role, message, color, photo) {
+      const newNote = { id: Date.now().toString(), author, role, message, color, photo };
+      userNotes.unshift(newNote);
+      saveNotesToLocalStorage();
+      renderNotes();
+    }
+
+    async function deleteNote(id) {
+      if (!isAdmin) return;
+      if (!confirm('Xóa lời nhắn này khỏi sổ lưu bút?')) return;
+
+      if (supabaseClient) {
+        try {
+          const { error } = await supabaseClient
+            .from('wishes')
+            .delete()
+            .eq('id', id);
+
+          if (error) throw error;
+          await fetchNotesFromSupabase();
+          showToast('Đã xóa lời nhắn');
+          return;
+        } catch (e) {
+          console.warn('Lỗi xóa trên Supabase:', e);
+        }
+      }
+
+      userNotes = userNotes.filter(item => item.id !== id);
+      saveNotesToLocalStorage();
+      renderNotes();
+      showToast('Đã xóa lời nhắn');
+    }
+
+    function renderNotes() {
+      const box = document.getElementById('notes-container');
+      const countEl = document.getElementById('total-notes');
+      countEl.innerText = userNotes.length;
+      box.innerHTML = '';
+
+      userNotes.forEach((n, idx) => {
+        const item = document.createElement('div');
+        const rot = (idx % 3 === 0 ? '-0.6deg' : (idx % 2 === 0 ? '0.6deg' : '0deg'));
+        item.className = 'note-card p-3.5 rounded-xs border border-[#DCD4C6] relative flex flex-col justify-between text-xs';
+        item.style.backgroundColor = n.color || '#FFFBEA';
+        item.style.transform = `rotate(${rot})`;
+
+        const photoHtml = n.photo ? `
+          <div class="my-2 bg-white p-1 border border-black/5 overflow-hidden cursor-pointer" onclick="openLightbox('${escapeHtml(n.photo)}', 'Ảnh từ ${escapeHtml(n.author)}')">
+            <img src="${escapeHtml(n.photo)}" class="w-full h-24 object-cover">
+          </div>
+        ` : '';
+
+        const deleteBtnHtml = isAdmin ? `
+          <div class="flex justify-end pt-2 text-[10px] text-[#8C857B]">
+            <button onclick="deleteNote('${n.id}')" class="hover:text-[#8C3B43] font-medium">Xóa</button>
+          </div>
+        ` : '';
+
+        item.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-black/8">
+              <span class="font-semibold text-[#23201D] truncate max-w-[125px]">${escapeHtml(n.author)}</span>
+              <span class="text-[10px] text-[#8C857B]">${escapeHtml(n.role)}</span>
+            </div>
+            ${photoHtml}
+            <p class="text-[#4A453C] leading-relaxed whitespace-pre-wrap">${escapeHtml(n.message)}</p>
+          </div>
+          ${deleteBtnHtml}
+        `;
+        box.appendChild(item);
+      });
+    }
+
+    // 5. PHÂN QUYỀN
+    function checkAdminPermission() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('admin') || sessionStorage.getItem('grad_admin_unlocked') === 'true') {
+        grantAdmin();
+      } else {
+        revokeAdmin();
+      }
+    }
+
+    function grantAdmin() {
+      isAdmin = true;
+      sessionStorage.setItem('grad_admin_unlocked', 'true');
+      document.getElementById('btn-unlock-admin').classList.add('hidden');
+      document.getElementById('admin-toolbar').classList.remove('hidden');
+
+      document.querySelectorAll('.admin-photo-overlay').forEach(el => el.classList.remove('hidden'));
+      const hint = document.getElementById('p2-hint-guest');
+      if (hint) hint.innerText = 'Chế độ chủ thiệp: Chạm vào ảnh để đổi ảnh';
+
+      renderNotes();
+    }
+
+    function revokeAdmin() {
+      isAdmin = false;
+      sessionStorage.removeItem('grad_admin_unlocked');
+      document.getElementById('btn-unlock-admin').classList.remove('hidden');
+      document.getElementById('admin-toolbar').classList.add('hidden');
+
+      document.querySelectorAll('.admin-photo-overlay').forEach(el => el.classList.add('hidden'));
+      const hint = document.getElementById('p2-hint-guest');
+      if (hint) hint.innerText = 'Chạm vào ảnh để xem rõ hơn';
+
+      renderNotes();
+    }
+
+    function promptAdminUnlock() {
+      const pin = prompt('Nhập mã PIN chủ thiệp (Mặc định: 1234):');
+      if (pin === null) return;
+      if (pin === (inviteData.adminPin || '1234')) {
+        grantAdmin();
+        showToast('Đã mở quyền chỉnh sửa');
+      } else {
+        showToast('Mã PIN chưa đúng');
+      }
+    }
+
+    function lockAdmin() {
+      revokeAdmin();
+      showToast('Đã chuyển về chế độ khách xem');
+    }
+
+    function handleStampClick() {
+      stampClickCount++;
+      if (stampClickCount >= 3) {
+        stampClickCount = 0;
+        promptAdminUnlock();
+      }
+    }
+
+    // 6. LIGHTBOX & ĐỔI ẢNH
+    function handlePhotoClick(imgId, inputId, caption) {
+      if (isAdmin) {
+        document.getElementById(inputId).click();
+      } else {
+        const src = document.getElementById(imgId).src;
+        openLightbox(src, caption);
+      }
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').innerText = caption || '';
+      document.getElementById('modal-lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('modal-lightbox').classList.add('hidden');
+    }
+
+    function applyDataToDOM() {
+      document.getElementById('disp-her-name').innerText = inviteData.name;
+      document.getElementById('opened-name').innerText = inviteData.name;
+      document.getElementById('disp-major').innerText = inviteData.major || DEFAULT_DATA.major;
+      document.getElementById('disp-hall').innerText = `${inviteData.hall} — ${inviteData.school}`;
+      document.getElementById('disp-addr').innerText = inviteData.addr;
+      document.getElementById('disp-quote').innerText = inviteData.quote;
+
+      const d = new Date(inviteData.date);
+      const formatted = d.toLocaleDateString('vi-VN', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+      document.getElementById('disp-date').innerText = formatted;
+
+      const q = encodeURIComponent(`${inviteData.hall} ${inviteData.school} ${inviteData.addr}`);
+      document.getElementById('btn-maps').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+    }
+
+    // 7. SỬA THÔNG TIN
+    function openEditModal() {
+      document.getElementById('edit-name').value = inviteData.name;
+      document.getElementById('edit-major').value = inviteData.major || DEFAULT_DATA.major;
+      document.getElementById('edit-school').value = inviteData.school || DEFAULT_DATA.school;
+      document.getElementById('edit-hall').value = inviteData.hall;
+      document.getElementById('edit-addr').value = inviteData.addr;
+      document.getElementById('edit-date').value = inviteData.date;
+      document.getElementById('edit-quote').value = inviteData.quote;
+      document.getElementById('edit-pin').value = inviteData.adminPin || '1234';
+      document.getElementById('edit-yt-id').value = inviteData.youtubeId || '6Lrb6Yf21m8';
+      document.getElementById('edit-sb-url').value = inviteData.supabaseUrl || '';
+      document.getElementById('edit-sb-key').value = inviteData.supabaseAnonKey || '';
+      document.getElementById('modal-edit').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('modal-edit').classList.add('hidden');
+    }
+
+    function previewEditData() {
+      inviteData.name = document.getElementById('edit-name').value.trim() || DEFAULT_DATA.name;
+      inviteData.major = document.getElementById('edit-major').value.trim() || DEFAULT_DATA.major;
+      inviteData.school = document.getElementById('edit-school').value.trim() || DEFAULT_DATA.school;
+      inviteData.hall = document.getElementById('edit-hall').value.trim() || DEFAULT_DATA.hall;
+      inviteData.addr = document.getElementById('edit-addr').value.trim() || DEFAULT_DATA.addr;
+      inviteData.date = document.getElementById('edit-date').value || DEFAULT_DATA.date;
+      inviteData.quote = document.getElementById('edit-quote').value.trim() || DEFAULT_DATA.quote;
+      
+      applyDataToDOM();
+      closeEditModal();
+      showToast('Đang xem trước thay đổi');
+    }
+
+    function saveEditData() {
+      inviteData.name = document.getElementById('edit-name').value.trim() || DEFAULT_DATA.name;
+      inviteData.major = document.getElementById('edit-major').value.trim() || DEFAULT_DATA.major;
+      inviteData.school = document.getElementById('edit-school').value.trim() || DEFAULT_DATA.school;
+      inviteData.hall = document.getElementById('edit-hall').value.trim() || DEFAULT_DATA.hall;
+      inviteData.addr = document.getElementById('edit-addr').value.trim() || DEFAULT_DATA.addr;
+      inviteData.date = document.getElementById('edit-date').value || DEFAULT_DATA.date;
+      inviteData.quote = document.getElementById('edit-quote').value.trim() || DEFAULT_DATA.quote;
+      inviteData.adminPin = document.getElementById('edit-pin').value.trim() || '1234';
+      
+      const newYt = document.getElementById('edit-yt-id').value.trim();
+      if (newYt) {
+        inviteData.youtubeId = extractYouTubeId(newYt);
+        if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+          ytPlayer.loadVideoById(inviteData.youtubeId);
+        }
+      }
+
+      inviteData.supabaseUrl = document.getElementById('edit-sb-url').value.trim();
+      inviteData.supabaseAnonKey = document.getElementById('edit-sb-key').value.trim();
+
+      localStorage.setItem('grad_invite_details', JSON.stringify(inviteData));
+      applyDataToDOM();
+      setupSupabaseClient();
+      closeEditModal();
+
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        fetch('/api/save-data', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(inviteData)
+        }).then(r => {
+          if (r.ok) showToast('Đã lưu thẳng vào data.json trong project');
+          else showToast('Đã lưu thông tin thiệp');
+        }).catch(() => showToast('Đã lưu thông tin thiệp'));
+      } else {
+        showToast('Đã lưu thông tin thiệp');
+      }
+    }
+
+    function exportDataJson() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(inviteData, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "data.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function importDataJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          inviteData = Object.assign({}, DEFAULT_DATA, imported);
+          localStorage.setItem('grad_invite_details', JSON.stringify(inviteData));
+          applyDataToDOM();
+          setupSupabaseClient();
+          openEditModal();
+          showToast('Đã nạp dữ liệu từ data.json');
+        } catch(err) {
+          showToast('File JSON không hợp lệ');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // 8. CHUYỂN TRANG
+    function setPage(n) {
+      if (n < 1 || n > 6) return;
+      curPage = n;
+
+      for (let i = 1; i <= 6; i++) {
+        const pageEl = document.getElementById(`page-${i}`);
+        const btnEl = document.getElementById(`step-btn-${i}`);
+        if (i === n) {
+          pageEl.classList.add('active');
+          btnEl.className = 'cursor-pointer font-semibold text-[#23201D]';
+        } else {
+          pageEl.classList.remove('active');
+          btnEl.className = 'cursor-pointer hover:text-[#23201D] text-[#8C857B] font-normal';
+        }
+      }
+    }
+
+    function initTearSlider() {
+      const track = document.getElementById('tear-track');
+      const handle = document.getElementById('tear-handle');
+      const progress = document.getElementById('tear-progress');
+      const hint = document.getElementById('tear-hint');
+      if (!track || !handle) return;
+
+      let dragging = false;
+      let startX = 0;
+      let currentX = 0;
+
+      const getMaxX = () => track.clientWidth - handle.clientWidth - 8;
+
+      const updatePos = (x) => {
+        const maxX = getMaxX();
+        currentX = Math.max(0, Math.min(x, maxX));
+        handle.style.transform = `translateX(${currentX}px)`;
+        if (progress) progress.style.width = `${currentX + handle.clientWidth / 2}px`;
+        if (hint) hint.style.opacity = Math.max(0, 1 - (currentX / (maxX * 0.6))).toString();
+      };
+
+      const startDrag = (clientX) => {
+        if (torn) return;
+        dragging = true;
+        startX = clientX - currentX;
+        handle.style.transition = 'none';
+        if (progress) progress.style.transition = 'none';
+      };
+
+      const onMove = (clientX) => {
+        if (!dragging || torn) return;
+        const maxX = getMaxX();
+        updatePos(clientX - startX);
+        if (currentX >= maxX * 0.78) {
+          dragging = false;
+          updatePos(maxX);
+          tearOpen();
+        }
+      };
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (!torn) {
+          handle.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
+          if (progress) progress.style.transition = 'width 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
+          updatePos(0);
+        }
+      };
+
+      handle.addEventListener('pointerdown', (e) => {
+        handle.setPointerCapture(e.pointerId);
+        startDrag(e.clientX);
+      });
+      handle.addEventListener('pointermove', (e) => onMove(e.clientX));
+      handle.addEventListener('pointerup', endDrag);
+      handle.addEventListener('pointercancel', endDrag);
+    }
+
+    function tearOpen() {
+      if (torn) return;
+      torn = true;
+      playAudio();
+
+      const closed = document.getElementById('envelope-closed');
+      const opened = document.getElementById('envelope-opened');
+
+      closed.classList.add('opacity-0');
+      setTimeout(() => {
+        closed.classList.add('hidden');
+        opened.classList.remove('hidden');
+      }, 300);
+    }
+
+    function uploadPhoto(event, imgElementId, storageKey, targetFilename) {
+      if (!isAdmin) return;
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async function(evt) {
+        const base64 = evt.target.result;
+        const imgEl = document.getElementById(imgElementId);
+
+        if (targetFilename && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+          try {
+            const resp = await fetch('/api/save-photo', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ filename: targetFilename, dataUrl: base64 })
+            });
+            if (resp.ok) {
+              localStorage.removeItem(storageKey);
+              imgEl.src = `images/${targetFilename}?t=${Date.now()}`;
+              showToast(`Đã đổi tên & lưu vào images/${targetFilename}`);
+              return;
+            }
+          } catch (err) {
+            console.warn('Không lưu được vào server local, dùng localStorage:', err);
+          }
+        }
+
+        imgEl.src = base64;
+        localStorage.setItem(storageKey, base64);
+        showToast('Đã cập nhật ảnh (lưu trên trình duyệt)');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function restoreSavedPhotos() {
+      const keys = [
+        { el: 'p1-cover-img', key: 'saved_p1_cover' },
+        { el: 'p2-img-1', key: 'saved_p2_1' },
+        { el: 'p2-img-2', key: 'saved_p2_2' },
+        { el: 'p2-img-3', key: 'saved_p2_3' },
+        { el: 'p3-img-1', key: 'saved_p3_1' },
+        { el: 'p3-img-2', key: 'saved_p3_2' },
+        { el: 'p3-img-3', key: 'saved_p3_3' },
+        { el: 'preview-gallery-1', key: 'grad_gallery_1' },
+        { el: 'preview-gallery-2', key: 'grad_gallery_2' },
+        { el: 'preview-gallery-3', key: 'grad_gallery_3' }
+      ];
+      keys.forEach(item => {
+        const val = localStorage.getItem(item.key);
+        if (val) {
+          const el = document.getElementById(item.el);
+          if (el) el.src = val;
+        }
+      });
+    }
+
+    function previewNotePhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      currentNotePhotoFile = file;
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        currentNotePhotoBase64 = evt.target.result;
+        document.getElementById('note-photo-preview').src = currentNotePhotoBase64;
+        document.getElementById('note-photo-preview-wrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearNotePhoto() {
+      currentNotePhotoFile = null;
+      currentNotePhotoBase64 = null;
+      document.getElementById('input-note-photo').value = '';
+      document.getElementById('note-photo-preview').src = '';
+      document.getElementById('note-photo-preview-wrap').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function copyCurrentLink() {
+      const cleanUrl = window.location.origin + window.location.pathname;
+      navigator.clipboard.writeText(cleanUrl).then(() => {
+        const status = document.getElementById('copy-status');
+        status.innerText = 'Đã sao chép link';
+        setTimeout(() => status.innerText = 'Sao chép link thiệp', 2000);
+      });
+    }
+
+    function addToCalendar() {
+      const title = encodeURIComponent(`Lễ tốt nghiệp của ${inviteData.name}`);
+      const details = encodeURIComponent(`Lễ trao bằng tốt nghiệp cử nhân của ${inviteData.name}\nChuyên ngành: ${inviteData.major}\nĐịa điểm: ${inviteData.hall} - ${inviteData.addr}`);
+      const loc = encodeURIComponent(`${inviteData.hall}, ${inviteData.addr}`);
+      const d = new Date(inviteData.date);
+      const start = d.toISOString().replace(/-|:|\.\d\d\d/g,"");
+      const end = new Date(d.getTime() + 3*3600*1000).toISOString().replace(/-|:|\.\d\d\d/g,"");
+      window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&details=${details}&location=${loc}`, '_blank');
+    }
+  </script>
+</body>
+</html>
