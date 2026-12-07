@@ -1262,10 +1262,10 @@
       const label = document.getElementById('music-label');
       const bars = document.getElementById('music-indicator');
       if (playing) {
-        if (label) label.innerText = 'Đang phát: A Little Dream of Me';
+        if (label) label.innerText = 'Đang phát';
         if (bars) bars.classList.add('playing');
       } else {
-        if (label) label.innerText = 'A Little Dream of Me';
+        if (label) label.innerText = '';
         if (bars) bars.classList.remove('playing');
       }
     }
