@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thư Mời Tốt Nghiệp — Nguyễn Ngọc Phụng</title>
-  
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23262320%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-size=%2252%22 fill=%22%23F6F3EC%22>P</text></svg>">
+
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23262320%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-size=%2252%22 fill=%22%23F6F3EC%22>P</text></svg>">
 
   <!-- Google Fonts: Noto Serif (fallback cho Times New Roman trên điện thoại), Caveat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -50,7 +54,10 @@
       width: 100vw;
     }
 
-    input, textarea, select, button {
+    input,
+    textarea,
+    select,
+    button {
       font-family: inherit;
     }
 
@@ -58,9 +65,11 @@
       font-family: 'Times New Roman', Times, 'Noto Serif', Georgia, serif;
       letter-spacing: -0.01em;
     }
+
     .font-handwritten {
       font-family: 'Caveat', cursive;
     }
+
     .meta-tag {
       font-size: 10px;
       letter-spacing: 0.2em;
@@ -86,6 +95,7 @@
       transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
       overflow-y: auto;
     }
+
     .slide-page.active {
       opacity: 1;
       pointer-events: auto;
@@ -113,6 +123,7 @@
       box-shadow: 0 3px 10px rgba(35, 32, 29, 0.05);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
+
     .photo-frame:hover {
       transform: translateY(-2px) rotate(0deg) !important;
       box-shadow: 0 8px 18px rgba(35, 32, 29, 0.09);
@@ -149,6 +160,7 @@
       box-shadow: 0 1px 4px rgba(35, 32, 29, 0.04);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+
     .note-card:hover {
       transform: translateY(-2px) rotate(0deg) !important;
       box-shadow: 0 6px 14px rgba(35, 32, 29, 0.08);
@@ -168,16 +180,19 @@
       border: 1px solid #23201D;
       transition: background-color 0.2s ease, transform 0.2s ease;
     }
+
     .btn-dark:hover {
       background: #3A3530;
       border-color: #3A3530;
     }
+
     .btn-light {
       background: #FCFBF7;
       color: #23201D;
       border: 1px solid #D5CCC0;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
+
     .btn-light:hover {
       background: #F1ECE2;
       border-color: #B5AA9A;
@@ -185,30 +200,63 @@
 
     /* Hiệu ứng sóng nhạc nhỏ */
     @keyframes musicBar {
-      0%, 100% { height: 4px; }
-      50% { height: 12px; }
+
+      0%,
+      100% {
+        height: 4px;
+      }
+
+      50% {
+        height: 12px;
+      }
     }
-    .music-bars.playing span:nth-child(1) { animation: musicBar 0.9s ease-in-out infinite 0s; }
-    .music-bars.playing span:nth-child(2) { animation: musicBar 0.9s ease-in-out infinite 0.2s; }
-    .music-bars.playing span:nth-child(3) { animation: musicBar 0.9s ease-in-out infinite 0.4s; }
+
+    .music-bars.playing span:nth-child(1) {
+      animation: musicBar 0.9s ease-in-out infinite 0s;
+    }
+
+    .music-bars.playing span:nth-child(2) {
+      animation: musicBar 0.9s ease-in-out infinite 0.2s;
+    }
+
+    .music-bars.playing span:nth-child(3) {
+      animation: musicBar 0.9s ease-in-out infinite 0.4s;
+    }
 
     /* Gợi ý kéo mở thiệp */
     @keyframes nudgeRight {
-      0%, 100% { transform: translateX(0); }
-      50% { transform: translateX(4px); }
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      50% {
+        transform: translateX(4px);
+      }
     }
+
     .animate-nudge {
       animation: nudgeRight 1.6s ease-in-out infinite;
     }
 
-    ::-webkit-scrollbar { width: 4px; height: 4px; }
-    ::-webkit-scrollbar-thumb { background: #CFC6B8; border-radius: 2px; }
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #CFC6B8;
+      border-radius: 2px;
+    }
   </style>
 </head>
+
 <body>
 
   <!-- YOUTUBE BACKGROUND AUDIO PLAYER -->
-  <div id="youtube-player-container" style="position: absolute; top: -9999px; left: -9999px; width: 1px; height: 1px; pointer-events: none; opacity: 0; overflow: hidden;">
+  <div id="youtube-player-container"
+    style="position: absolute; top: -9999px; left: -9999px; width: 1px; height: 1px; pointer-events: none; opacity: 0; overflow: hidden;">
     <div id="youtube-player"></div>
   </div>
 
@@ -219,23 +267,31 @@
   </audio>
 
   <!-- THÔNG BÁO NHẸ (TOAST) -->
-  <div id="toast-box" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-[#23201D] text-[#FCFBF7] text-xs rounded-sm shadow-md opacity-0 pointer-events-none transition-opacity duration-300">
+  <div id="toast-box"
+    class="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-[#23201D] text-[#FCFBF7] text-xs rounded-sm shadow-md opacity-0 pointer-events-none transition-opacity duration-300">
     <span id="toast-msg"></span>
   </div>
 
   <!-- ============================================================
        THANH ĐIỀU HƯỚNG GÓC TRÊN
        ============================================================ -->
-  <header class="fixed top-3.5 left-0 right-0 z-40 px-4 sm:px-6 max-w-4xl mx-auto flex justify-between items-center pointer-events-none">
-    
+  <header
+    class="fixed top-3.5 left-0 right-0 z-40 px-4 sm:px-6 max-w-4xl mx-auto flex justify-between items-center pointer-events-none">
+
     <!-- KHU VỰC QUẢN TRỊ & TRẠNG THÁI -->
     <div class="pointer-events-auto flex items-center gap-2">
-      <button id="btn-unlock-admin" onclick="promptAdminUnlock()" class="px-2.5 py-1.5 rounded-sm btn-light text-[11px] font-medium flex items-center gap-1.5 opacity-65 hover:opacity-100 transition-opacity" title="Dành cho chủ thiệp (PIN mặc định: 1234)">
-        <svg class="w-3 h-3 text-[#5E584F]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <button id="btn-unlock-admin" onclick="promptAdminUnlock()"
+        class="px-2.5 py-1.5 rounded-sm btn-light text-[11px] font-medium flex items-center gap-1.5 opacity-65 hover:opacity-100 transition-opacity"
+        title="Dành cho chủ thiệp (PIN mặc định: 1234)">
+        <svg class="w-3 h-3 text-[#5E584F]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <rect x="3" y="11" width="18" height="11" rx="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
         <span class="hidden sm:inline text-[#5E584F]">Chủ thiệp</span>
       </button>
 
-      <div id="admin-toolbar" class="hidden flex items-center gap-1.5 bg-[#FAF7F0] border border-[#D5CCC0] p-1 rounded-sm">
+      <div id="admin-toolbar"
+        class="hidden flex items-center gap-1.5 bg-[#FAF7F0] border border-[#D5CCC0] p-1 rounded-sm">
         <button onclick="openEditModal()" class="px-2.5 py-1 rounded-xs btn-dark text-[11px] font-medium">
           Sửa thông tin
         </button>
@@ -245,14 +301,17 @@
       </div>
 
       <!-- Trạng thái Realtime -->
-      <div id="realtime-status-pill" class="hidden sm:flex items-center gap-1.5 px-2 py-1 rounded-sm bg-[#FCFBF7]/80 border border-[#E2DBD0] text-[10px] text-[#8C857B]">
+      <div id="realtime-status-pill"
+        class="hidden sm:flex items-center gap-1.5 px-2 py-1 rounded-sm bg-[#FCFBF7]/80 border border-[#E2DBD0] text-[10px] text-[#8C857B]">
         <span id="realtime-dot" class="w-1.5 h-1.5 rounded-full bg-gray-400"></span>
         <span id="realtime-text">Local</span>
       </div>
     </div>
 
     <!-- Nút phát nhạc -->
-    <button onclick="toggleMusic()" class="pointer-events-auto px-3 py-1.5 rounded-sm btn-light text-[11px] font-medium flex items-center gap-2 max-w-[230px]" title="Phát hoặc tạm dừng nhạc nền">
+    <button onclick="toggleMusic()"
+      class="pointer-events-auto px-3 py-1.5 rounded-sm btn-light text-[11px] font-medium flex items-center gap-2 max-w-[230px]"
+      title="Phát hoặc tạm dừng nhạc nền">
       <span id="music-indicator" class="music-bars flex items-end gap-[2px] h-3 shrink-0">
         <span class="w-[2px] h-1 bg-[#8C3B43] block"></span>
         <span class="w-[2px] h-2.5 bg-[#8C3B43] block"></span>
@@ -263,7 +322,8 @@
   </header>
 
   <!-- THANH TIẾN TRÌNH DƯỚI ĐÁY -->
-  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 bg-[#FCFBF7]/95 backdrop-blur-xs px-4 py-1.5 rounded-sm border border-[#DDD5C7] text-[11px] text-[#8C857B] max-w-[94vw] overflow-x-auto whitespace-nowrap shadow-xs">
+  <nav
+    class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 bg-[#FCFBF7]/95 backdrop-blur-xs px-4 py-1.5 rounded-sm border border-[#DDD5C7] text-[11px] text-[#8C857B] max-w-[94vw] overflow-x-auto whitespace-nowrap shadow-xs">
     <span onclick="setPage(1)" id="step-btn-1" class="cursor-pointer font-semibold text-[#23201D]">01. Thư mời</span>
     <span class="text-[#D5CCC0]">/</span>
     <span onclick="setPage(2)" id="step-btn-2" class="cursor-pointer hover:text-[#23201D]">02. Năm nhất & hai</span>
@@ -282,19 +342,21 @@
        TRANG 1: PHONG BÌ & THƯ MỜI CHÍNH THỨC
        ============================================================ -->
   <section id="page-1" class="slide-page active">
-    
+
     <div class="max-w-md w-full mx-auto my-auto">
-      
+
       <!-- MẶT NGOÀI PHONG BÌ -->
       <div id="envelope-closed" class="paper-sheet p-2.5 sm:p-3 transition-opacity duration-300">
         <div class="inner-frame p-5 sm:p-7 text-left">
           <div class="flex justify-between items-start mb-5">
             <div>
               <span class="meta-tag block mb-1.5">Graduation Invitation</span>
-              <h1 class="text-3xl sm:text-[34px] font-serif-luxury font-semibold text-[#23201D] leading-none">Thư Mời Tốt Nghiệp</h1>
+              <h1 class="text-3xl sm:text-[34px] font-serif-luxury font-semibold text-[#23201D] leading-none">Thư Mời
+                Tốt Nghiệp</h1>
             </div>
-            
-            <div class="postal-stamp px-2.5 py-2 text-center w-14 cursor-pointer select-none" onclick="handleStampClick()" title="Tem kỷ niệm">
+
+            <div class="postal-stamp px-2.5 py-2 text-center w-14 cursor-pointer select-none"
+              onclick="handleStampClick()" title="Tem kỷ niệm">
               <span class="font-serif-luxury italic text-base text-[#8C3B43] block leading-none">HUB</span>
               <span class="block w-full h-[1px] bg-[#D5CCC0] my-1"></span>
               <span class="text-[9px] text-[#8C857B] tracking-widest block">2026</span>
@@ -304,15 +366,21 @@
           <div class="my-5 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-5">
             <!-- Ảnh đính mặt ngoài thiệp -->
             <div class="shrink-0">
-              <div class="photo-frame p-1.5 pb-2.5 w-32 sm:w-32 relative -rotate-2 cursor-pointer" onclick="handlePhotoClick('p1-cover-img', 'file-p1-cover', 'Nguyễn Ngọc Phụng — 2026')">
+              <div class="photo-frame p-1.5 pb-2.5 w-32 sm:w-32 relative -rotate-2 cursor-pointer"
+                onclick="handlePhotoClick('p1-cover-img', 'file-p1-cover', 'Nguyễn Ngọc Phụng — 2026')">
                 <div class="washi-tape" style="width: 44px; height: 13px; top: -7px;"></div>
                 <div class="aspect-[3/4] bg-[#F1ECE2] overflow-hidden relative">
-                  <img id="p1-cover-img" src="images/cover.jpg" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
-                  <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[10px] font-medium">Đổi ảnh</div>
+                  <img id="p1-cover-img" src="images/cover.jpg"
+                    onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80'"
+                    class="w-full h-full object-cover">
+                  <div
+                    class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[10px] font-medium">
+                    Đổi ảnh</div>
                 </div>
                 <p class="font-handwritten text-sm text-[#23201D] mt-1.5 text-center leading-none">Class of 2026</p>
               </div>
-              <input type="file" id="file-p1-cover" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p1-cover-img', 'saved_p1_cover', 'cover.jpg')">
+              <input type="file" id="file-p1-cover" accept="image/*" class="hidden"
+                onchange="uploadPhoto(event, 'p1-cover-img', 'saved_p1_cover', 'cover.jpg')">
             </div>
 
             <div class="space-y-2 text-center sm:text-left pt-1">
@@ -320,25 +388,35 @@
                 Thân gửi bạn bè và những người thương mến,
               </p>
               <p class="text-[13px] text-[#5E584F] leading-relaxed">
-                Bốn năm đại học sắp khép lại bằng một buổi sáng thật đẹp. Mời bạn đến chung vui và chụp cùng <strong class="text-[#23201D] font-semibold" id="disp-her-name">Nguyễn Ngọc Phụng</strong> vài tấm ảnh kỷ niệm trong ngày lễ trao bằng nhé.
+                Bốn năm đại học sắp khép lại bằng một buổi sáng thật đẹp. Mời bạn đến chung vui và chụp cùng <strong
+                  class="text-[#23201D] font-semibold" id="disp-her-name">Nguyễn Ngọc Phụng</strong> vài tấm ảnh kỷ niệm
+                trong ngày lễ trao bằng nhé.
               </p>
             </div>
           </div>
 
           <div class="pt-3">
-            <div id="tear-track" class="relative w-full h-11 bg-[#EFE9DD] border border-dashed border-[#B5A998] rounded-sm overflow-hidden select-none flex items-center" style="touch-action: none;">
+            <div id="tear-track"
+              class="relative w-full h-11 bg-[#EFE9DD] border border-dashed border-[#B5A998] rounded-sm overflow-hidden select-none flex items-center"
+              style="touch-action: none;">
               <!-- Vệt giấy đã xé -->
               <div id="tear-progress" class="absolute inset-y-0 left-0 bg-[#E4DCCE] w-0 pointer-events-none"></div>
-              
+
               <!-- Chữ hướng dẫn ở giữa -->
-              <div id="tear-hint" class="w-full text-center text-[11px] font-medium text-[#6B645A] tracking-wide pointer-events-none pl-8 flex items-center justify-center gap-1.5">
+              <div id="tear-hint"
+                class="w-full text-center text-[11px] font-medium text-[#6B645A] tracking-wide pointer-events-none pl-8 flex items-center justify-center gap-1.5">
                 <span>Kéo tại đây để mở thiệp &amp; nghe nhạc</span>
                 <span class="animate-nudge inline-block text-[#8C3B43]">→</span>
               </div>
 
               <!-- Núm giấy kéo -->
-              <div id="tear-handle" class="absolute left-1 top-1 bottom-1 w-10 bg-[#23201D] text-[#FCFBF7] rounded-xs flex items-center justify-center cursor-grab active:cursor-grabbing shadow-xs z-10" title="Giữ và kéo sang phải">
-                <svg class="w-4 h-4 animate-nudge pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+              <div id="tear-handle"
+                class="absolute left-1 top-1 bottom-1 w-10 bg-[#23201D] text-[#FCFBF7] rounded-xs flex items-center justify-center cursor-grab active:cursor-grabbing shadow-xs z-10"
+                title="Giữ và kéo sang phải">
+                <svg class="w-4 h-4 animate-nudge pointer-events-none" fill="none" stroke="currentColor"
+                  stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
               </div>
             </div>
           </div>
@@ -360,7 +438,8 @@
             <div class="grid grid-cols-[78px_1fr] gap-2 items-baseline">
               <span class="meta-tag text-[9px]">Thời gian</span>
               <div>
-                <strong class="text-[#23201D] block text-[13px] font-semibold" id="disp-date">08:00 — Thứ Bảy, 18/07/2026</strong>
+                <strong class="text-[#23201D] block text-[13px] font-semibold" id="disp-date">08:00 — Thứ Bảy,
+                  18/07/2026</strong>
                 <span class="text-[11px] text-[#8C857B]">Đến sớm một chút để tụi mình chụp ảnh thong thả nha.</span>
               </div>
             </div>
@@ -368,8 +447,10 @@
             <div class="grid grid-cols-[78px_1fr] gap-2 items-baseline pt-2 border-t border-[#F2ECE1]">
               <span class="meta-tag text-[9px]">Địa điểm</span>
               <div>
-                <strong class="text-[#23201D] block text-xs font-semibold" id="disp-hall">Hội trường lớn — Đại học Ngân hàng TP.HCM</strong>
-                <span class="text-[11px] text-[#8C857B]" id="disp-addr">56 Hoàng Diệu 2, Linh Chiểu, TP. Thủ Đức, TP.HCM</span>
+                <strong class="text-[#23201D] block text-xs font-semibold" id="disp-hall">Hội trường lớn — Đại học Ngân
+                  hàng TP.HCM</strong>
+                <span class="text-[11px] text-[#8C857B]" id="disp-addr">56 Hoàng Diệu 2, Linh Chiểu, TP. Thủ Đức,
+                  TP.HCM</span>
               </div>
             </div>
 
@@ -377,28 +458,42 @@
               <span class="meta-tag text-[9px]">Ngành học</span>
               <div>
                 <strong class="text-[#23201D] block text-xs font-semibold" id="disp-major">Cử nhân Kế toán</strong>
-                <span class="text-[11px] text-[#8C857B] italic">“Bảng cân đối có thể lệch, chứ ngày này thì chắc chắn có mặt.”</span>
+                <span class="text-[11px] text-[#8C857B] italic">“Bảng cân đối có thể lệch, chứ ngày này thì chắc chắn có
+                  mặt.”</span>
               </div>
             </div>
 
             <div class="grid grid-cols-[78px_1fr] gap-2 items-center pt-2.5 border-t border-[#F2ECE1]">
               <span class="meta-tag text-[9px]">Trang phục</span>
               <div class="flex items-center gap-2">
-                <span class="inline-block w-3.5 h-3.5 rounded-full bg-white border border-[#D5CCC0]" title="Trắng"></span>
-                <span class="inline-block w-3.5 h-3.5 rounded-full bg-[#EFE8DD] border border-[#D5CCC0]" title="Kem / Be"></span>
-                <span class="inline-block w-3.5 h-3.5 rounded-full bg-[#DFCCCC] border border-[#D5CCC0]" title="Hồng đất"></span>
+                <span class="inline-block w-3.5 h-3.5 rounded-full bg-white border border-[#D5CCC0]"
+                  title="Trắng"></span>
+                <span class="inline-block w-3.5 h-3.5 rounded-full bg-[#EFE8DD] border border-[#D5CCC0]"
+                  title="Kem / Be"></span>
+                <span class="inline-block w-3.5 h-3.5 rounded-full bg-[#DFCCCC] border border-[#D5CCC0]"
+                  title="Hồng đất"></span>
                 <span class="text-[11px] text-[#8C857B]">Trắng, kem hoặc gam màu nhẹ</span>
               </div>
             </div>
           </div>
 
           <div class="pt-4 mt-5 border-t border-[#EAE3D5] flex gap-2.5">
-            <a id="btn-maps" href="https://maps.google.com" target="_blank" class="flex-1 py-2 text-center rounded-sm btn-light text-xs font-medium flex items-center justify-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-[#5E584F]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <a id="btn-maps" href="https://maps.google.com" target="_blank"
+              class="flex-1 py-2 text-center rounded-sm btn-light text-xs font-medium flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#5E584F]" fill="none" stroke="currentColor" stroke-width="1.5"
+                viewBox="0 0 24 24">
+                <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
               <span>Xem bản đồ</span>
             </a>
-            <button onclick="addToCalendar()" class="flex-1 py-2 text-center rounded-sm btn-light text-xs font-medium flex items-center justify-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-[#5E584F]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <button onclick="addToCalendar()"
+              class="flex-1 py-2 text-center rounded-sm btn-light text-xs font-medium flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#5E584F]" fill="none" stroke="currentColor" stroke-width="1.5"
+                viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
               <span>Lưu vào lịch</span>
             </button>
           </div>
@@ -421,65 +516,86 @@
        TRANG 2: NHẬT KÝ PHẦN 1 — BỐ CỤC TẠP CHÍ (1 ẢNH LỚN + 2 ẢNH NHỎ + GHI CHÚ)
        ============================================================ -->
   <section id="page-2" class="slide-page">
-    
+
     <div class="max-w-3xl w-full mx-auto my-auto">
-      
+
       <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#DDD5C7] pb-2.5 mb-4 gap-1">
         <div>
           <span class="meta-tag block">Chương 01 — Giảng đường</span>
-          <h2 class="text-2xl sm:text-3xl font-serif-luxury font-semibold text-[#23201D]">Thuở bỡ ngỡ &amp; những đêm gõ Casio</h2>
+          <h2 class="text-2xl sm:text-3xl font-serif-luxury font-semibold text-[#23201D]">Thuở bỡ ngỡ &amp; những đêm gõ
+            Casio</h2>
         </div>
         <p class="text-[11px] text-[#8C857B]" id="p2-hint-guest">Chạm vào ảnh để xem rõ hơn</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-        
+
         <!-- Ảnh chính bên trái -->
         <div class="md:col-span-5">
-          <div class="photo-frame p-2.5 pb-3 relative -rotate-1 cursor-pointer" onclick="handlePhotoClick('p2-img-1', 'file-p2-1', 'Ngày đầu nhập học')">
+          <div class="photo-frame p-2.5 pb-3 relative -rotate-1 cursor-pointer"
+            onclick="handlePhotoClick('p2-img-1', 'file-p2-1', 'Ngày đầu nhập học')">
             <div class="washi-tape"></div>
             <div class="aspect-[4/5] bg-[#F1ECE2] overflow-hidden relative">
-              <img id="p2-img-1" src="images/nam1.jpg" onerror="this.src='https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=500&q=80'" class="w-full h-full object-cover">
-              <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+              <img id="p2-img-1" src="images/nam1.jpg"
+                onerror="this.src='https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=500&q=80'"
+                class="w-full h-full object-cover">
+              <div
+                class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">
+                Đổi ảnh</div>
             </div>
             <div class="flex justify-between items-baseline mt-2 px-0.5">
               <p class="font-handwritten text-lg text-[#23201D] leading-none">Ngày đầu nhập học</p>
               <span class="text-[10px] text-[#8C857B]">2022</span>
             </div>
           </div>
-          <input type="file" id="file-p2-1" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p2-img-1', 'saved_p2_1', 'nam1.jpg')">
+          <input type="file" id="file-p2-1" accept="image/*" class="hidden"
+            onchange="uploadPhoto(event, 'p2-img-1', 'saved_p2_1', 'nam1.jpg')">
         </div>
 
         <!-- Cột phải: 2 ảnh nhỏ + 2 đoạn ghi chú -->
         <div class="md:col-span-7 flex flex-col gap-3.5">
           <div class="grid grid-cols-2 gap-3.5">
-            <div class="photo-frame p-2 pb-2.5 relative rotate-1 cursor-pointer" onclick="handlePhotoClick('p2-img-2', 'file-p2-2', 'Góc tự học quen thuộc')">
+            <div class="photo-frame p-2 pb-2.5 relative rotate-1 cursor-pointer"
+              onclick="handlePhotoClick('p2-img-2', 'file-p2-2', 'Góc tự học quen thuộc')">
               <div class="aspect-square bg-[#F1ECE2] overflow-hidden relative">
-                <img id="p2-img-2" src="images/nam2.jpg" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
-                <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+                <img id="p2-img-2" src="images/nam2.jpg"
+                  onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80'"
+                  class="w-full h-full object-cover">
+                <div
+                  class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">
+                  Đổi ảnh</div>
               </div>
               <p class="font-handwritten text-base text-[#23201D] mt-1.5 leading-none">Góc tự học quen thuộc</p>
             </div>
-            <input type="file" id="file-p2-2" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p2-img-2', 'saved_p2_2', 'nam2.jpg')">
+            <input type="file" id="file-p2-2" accept="image/*" class="hidden"
+              onchange="uploadPhoto(event, 'p2-img-2', 'saved_p2_2', 'nam2.jpg')">
 
-            <div class="photo-frame p-2 pb-2.5 relative -rotate-1 cursor-pointer" onclick="handlePhotoClick('p2-img-3', 'file-p2-3', 'Tan học chiều muộn')">
+            <div class="photo-frame p-2 pb-2.5 relative -rotate-1 cursor-pointer"
+              onclick="handlePhotoClick('p2-img-3', 'file-p2-3', 'Tan học chiều muộn')">
               <div class="aspect-square bg-[#F1ECE2] overflow-hidden relative">
-                <img id="p2-img-3" src="images/nam3.jpg" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
-                <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+                <img id="p2-img-3" src="images/nam3.jpg"
+                  onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=400&q=80'"
+                  class="w-full h-full object-cover">
+                <div
+                  class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">
+                  Đổi ảnh</div>
               </div>
               <p class="font-handwritten text-base text-[#23201D] mt-1.5 leading-none">Tan học chiều muộn</p>
             </div>
-            <input type="file" id="file-p2-3" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p2-img-3', 'saved_p2_3', 'nam3.jpg')">
+            <input type="file" id="file-p2-3" accept="image/*" class="hidden"
+              onchange="uploadPhoto(event, 'p2-img-3', 'saved_p2_3', 'nam3.jpg')">
           </div>
 
           <div class="paper-sheet p-4 text-xs text-[#5E584F] space-y-2.5">
             <div>
               <span class="text-[#8C3B43] font-semibold block mb-0.5">Năm nhất — Tiết học 7 giờ sáng</span>
-              <p class="leading-relaxed">Lần đầu làm quen với Nợ và Có, đầu óc quay cuồng với mấy bảng định khoản dài dằng dặc nhưng ra chơi vẫn rủ nhau đi ăn vặt đều.</p>
+              <p class="leading-relaxed">Lần đầu làm quen với Nợ và Có, đầu óc quay cuồng với mấy bảng định khoản dài
+                dằng dặc nhưng ra chơi vẫn rủ nhau đi ăn vặt đều.</p>
             </div>
             <div class="pt-2 border-t border-[#EAE3D5]">
               <span class="text-[#8C3B43] font-semibold block mb-0.5">Năm hai — Tiếng gõ máy tính Casio</span>
-              <p class="leading-relaxed">Có những tối bảng cân đối lệch đúng vài nghìn đồng, ngồi dò từng dòng đến khuya mà tìm ra xong chỉ biết bật cười.</p>
+              <p class="leading-relaxed">Có những tối bảng cân đối lệch đúng vài nghìn đồng, ngồi dò từng dòng đến khuya
+                mà tìm ra xong chỉ biết bật cười.</p>
             </div>
           </div>
         </div>
@@ -503,19 +619,20 @@
        TRANG 3: NHẬT KÝ PHẦN 2 — MÙA THỰC TẬP & TỐT NGHIỆP
        ============================================================ -->
   <section id="page-3" class="slide-page">
-    
+
     <div class="max-w-3xl w-full mx-auto my-auto">
-      
+
       <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#DDD5C7] pb-2.5 mb-4 gap-1">
         <div>
           <span class="meta-tag block">Chương 02 — Trưởng thành</span>
-          <h2 class="text-2xl sm:text-3xl font-serif-luxury font-semibold text-[#23201D]">Mùa thực tập &amp; ngày nhận bằng</h2>
+          <h2 class="text-2xl sm:text-3xl font-serif-luxury font-semibold text-[#23201D]">Mùa thực tập &amp; ngày nhận
+            bằng</h2>
         </div>
         <p class="text-[11px] text-[#8C857B]">Chặng đường cuối cùng trước khi ra trường</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-        
+
         <!-- Cột trái: 2 ảnh nhỏ + lời nhắn trích dẫn -->
         <div class="md:col-span-7 flex flex-col gap-3.5 order-2 md:order-1">
           <div class="paper-sheet p-4 sm:p-5 text-left relative">
@@ -523,44 +640,63 @@
             <p class="font-serif-luxury italic text-xl sm:text-2xl text-[#23201D] leading-snug" id="disp-quote">
               Chúc mừng em bé! 4 năm vất vả rồi, hôm nay em là cô gái rực rỡ nhất.
             </p>
-            <p class="text-[11px] text-[#8C857B] mt-2.5">— Dù ngoài kia có nhiều con số đau đầu thế nào, về nhà vẫn luôn có anh.</p>
+            <p class="text-[11px] text-[#8C857B] mt-2.5">— Dù ngoài kia có nhiều con số đau đầu thế nào, về nhà vẫn luôn
+              có anh.</p>
           </div>
 
           <div class="grid grid-cols-2 gap-3.5">
-            <div class="photo-frame p-2 pb-2.5 relative -rotate-1 cursor-pointer" onclick="handlePhotoClick('p3-img-1', 'file-p3-1', 'Kỳ thực tập đầu tiên')">
+            <div class="photo-frame p-2 pb-2.5 relative -rotate-1 cursor-pointer"
+              onclick="handlePhotoClick('p3-img-1', 'file-p3-1', 'Kỳ thực tập đầu tiên')">
               <div class="aspect-[4/3] bg-[#F1ECE2] overflow-hidden relative">
-                <img id="p3-img-1" src="images/thuctap.jpg" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
-                <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+                <img id="p3-img-1" src="images/thuctap.jpg"
+                  onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80'"
+                  class="w-full h-full object-cover">
+                <div
+                  class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">
+                  Đổi ảnh</div>
               </div>
               <p class="font-handwritten text-base text-[#23201D] mt-1.5 leading-none">Kỳ thực tập đầu tiên</p>
             </div>
-            <input type="file" id="file-p3-1" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p3-img-1', 'saved_p3_1', 'thuctap.jpg')">
+            <input type="file" id="file-p3-1" accept="image/*" class="hidden"
+              onchange="uploadPhoto(event, 'p3-img-1', 'saved_p3_1', 'thuctap.jpg')">
 
-            <div class="photo-frame p-2 pb-2.5 relative rotate-1 cursor-pointer" onclick="handlePhotoClick('p3-img-2', 'file-p3-2', 'Xong xuôi khóa luận')">
+            <div class="photo-frame p-2 pb-2.5 relative rotate-1 cursor-pointer"
+              onclick="handlePhotoClick('p3-img-2', 'file-p3-2', 'Xong xuôi khóa luận')">
               <div class="aspect-[4/3] bg-[#F1ECE2] overflow-hidden relative">
-                <img id="p3-img-2" src="images/khoaluan.jpg" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
-                <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+                <img id="p3-img-2" src="images/khoaluan.jpg"
+                  onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80'"
+                  class="w-full h-full object-cover">
+                <div
+                  class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">
+                  Đổi ảnh</div>
               </div>
               <p class="font-handwritten text-base text-[#23201D] mt-1.5 leading-none">Xong xuôi khóa luận</p>
             </div>
-            <input type="file" id="file-p3-2" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p3-img-2', 'saved_p3_2', 'khoaluan.jpg')">
+            <input type="file" id="file-p3-2" accept="image/*" class="hidden"
+              onchange="uploadPhoto(event, 'p3-img-2', 'saved_p3_2', 'khoaluan.jpg')">
           </div>
         </div>
 
         <!-- Cột phải: Ảnh chân dung nổi bật -->
         <div class="md:col-span-5 order-1 md:order-2">
-          <div class="photo-frame p-2.5 pb-3.5 relative rotate-1 cursor-pointer" onclick="handlePhotoClick('p3-img-3', 'file-p3-3', 'Tân cử nhân 2026')">
+          <div class="photo-frame p-2.5 pb-3.5 relative rotate-1 cursor-pointer"
+            onclick="handlePhotoClick('p3-img-3', 'file-p3-3', 'Tân cử nhân 2026')">
             <div class="washi-tape"></div>
             <div class="aspect-[4/5] bg-[#F1ECE2] overflow-hidden relative">
-              <img id="p3-img-3" src="images/totnghiep.jpg" onerror="this.src='https://images.unsplash.com/photo-1535982330050-f1c2fb79ff78?auto=format&fit=crop&w=500&q=80'" class="w-full h-full object-cover">
-              <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+              <img id="p3-img-3" src="images/totnghiep.jpg"
+                onerror="this.src='https://images.unsplash.com/photo-1535982330050-f1c2fb79ff78?auto=format&fit=crop&w=500&q=80'"
+                class="w-full h-full object-cover">
+              <div
+                class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">
+                Đổi ảnh</div>
             </div>
             <div class="flex justify-between items-baseline mt-2 px-0.5">
               <p class="font-handwritten text-lg text-[#23201D] leading-none font-semibold">Tân cử nhân</p>
               <span class="text-[10px] text-[#8C3B43] font-medium">2026</span>
             </div>
           </div>
-          <input type="file" id="file-p3-3" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p3-img-3', 'saved_p3_3', 'totnghiep.jpg')">
+          <input type="file" id="file-p3-3" accept="image/*" class="hidden"
+            onchange="uploadPhoto(event, 'p3-img-3', 'saved_p3_3', 'totnghiep.jpg')">
         </div>
 
       </div>
@@ -582,44 +718,62 @@
        TRANG 4: ALBUM ĐỜI THƯỜNG & MỘT VÀI GHI CHÚ NHỎ
        ============================================================ -->
   <section id="page-4" class="slide-page">
-    
+
     <div class="max-w-3xl w-full mx-auto my-auto">
-      
+
       <div class="text-center mb-5">
         <span class="meta-tag block mb-1">Khoảnh khắc đời thường</span>
         <h2 class="text-2xl sm:text-3xl font-serif-luxury font-semibold text-[#23201D]">Những bức ảnh để dành</h2>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
-        <div class="photo-frame p-2.5 pb-4 relative -rotate-1 cursor-pointer" onclick="handlePhotoClick('preview-gallery-1', 'file-gallery-1', 'Nắng chiều')">
+        <div class="photo-frame p-2.5 pb-4 relative -rotate-1 cursor-pointer"
+          onclick="handlePhotoClick('preview-gallery-1', 'file-gallery-1', 'Nắng chiều')">
           <div class="washi-tape"></div>
           <div class="aspect-square bg-[#F1ECE2] overflow-hidden relative">
-            <img id="preview-gallery-1" src="images/gallery1.jpg" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
-            <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+            <img id="preview-gallery-1" src="images/gallery1.jpg"
+              onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80'"
+              class="w-full h-full object-cover">
+            <div
+              class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">
+              Đổi ảnh</div>
           </div>
           <p class="font-handwritten text-lg text-[#23201D] mt-2 text-center leading-none">Nắng chiều</p>
         </div>
-        <input type="file" id="file-gallery-1" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'preview-gallery-1', 'grad_gallery_1', 'gallery1.jpg')">
+        <input type="file" id="file-gallery-1" accept="image/*" class="hidden"
+          onchange="uploadPhoto(event, 'preview-gallery-1', 'grad_gallery_1', 'gallery1.jpg')">
 
-        <div class="photo-frame p-2.5 pb-4 relative rotate-1 cursor-pointer" onclick="handlePhotoClick('preview-gallery-2', 'file-gallery-2', 'Hoa và nụ cười')">
+        <div class="photo-frame p-2.5 pb-4 relative rotate-1 cursor-pointer"
+          onclick="handlePhotoClick('preview-gallery-2', 'file-gallery-2', 'Hoa và nụ cười')">
           <div class="washi-tape"></div>
           <div class="aspect-square bg-[#F1ECE2] overflow-hidden relative">
-            <img id="preview-gallery-2" src="images/gallery2.jpg" onerror="this.src='https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
-            <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+            <img id="preview-gallery-2" src="images/gallery2.jpg"
+              onerror="this.src='https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=400&q=80'"
+              class="w-full h-full object-cover">
+            <div
+              class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">
+              Đổi ảnh</div>
           </div>
           <p class="font-handwritten text-lg text-[#23201D] mt-2 text-center leading-none">Hoa và nụ cười</p>
         </div>
-        <input type="file" id="file-gallery-2" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'preview-gallery-2', 'grad_gallery_2', 'gallery2.jpg')">
+        <input type="file" id="file-gallery-2" accept="image/*" class="hidden"
+          onchange="uploadPhoto(event, 'preview-gallery-2', 'grad_gallery_2', 'gallery2.jpg')">
 
-        <div class="photo-frame p-2.5 pb-4 relative -rotate-2 cursor-pointer" onclick="handlePhotoClick('preview-gallery-3', 'file-gallery-3', 'Những buổi đi chơi')">
+        <div class="photo-frame p-2.5 pb-4 relative -rotate-2 cursor-pointer"
+          onclick="handlePhotoClick('preview-gallery-3', 'file-gallery-3', 'Những buổi đi chơi')">
           <div class="washi-tape"></div>
           <div class="aspect-square bg-[#F1ECE2] overflow-hidden relative">
-            <img id="preview-gallery-3" src="images/gallery3.jpg" onerror="this.src='https://images.unsplash.com/photo-1535982330050-f1c2fb79ff78?auto=format&fit=crop&w=400&q=80'" class="w-full h-full object-cover">
-            <div class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">Đổi ảnh</div>
+            <img id="preview-gallery-3" src="images/gallery3.jpg"
+              onerror="this.src='https://images.unsplash.com/photo-1535982330050-f1c2fb79ff78?auto=format&fit=crop&w=400&q=80'"
+              class="w-full h-full object-cover">
+            <div
+              class="admin-photo-overlay hidden absolute inset-0 bg-black/45 flex items-center justify-center text-white text-[11px] font-medium">
+              Đổi ảnh</div>
           </div>
           <p class="font-handwritten text-lg text-[#23201D] mt-2 text-center leading-none">Những buổi đi chơi</p>
         </div>
-        <input type="file" id="file-gallery-3" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'preview-gallery-3', 'grad_gallery_3', 'gallery3.jpg')">
+        <input type="file" id="file-gallery-3" accept="image/*" class="hidden"
+          onchange="uploadPhoto(event, 'preview-gallery-3', 'grad_gallery_3', 'gallery3.jpg')">
       </div>
 
       <!-- Tờ giấy kẻ ngang ghi chú nhỏ -->
@@ -648,9 +802,9 @@
        TRANG 5: VIẾT LƯU BÚT GỬI CÔ ẤY
        ============================================================ -->
   <section id="page-5" class="slide-page">
-    
+
     <div class="max-w-md w-full mx-auto my-auto text-left">
-      
+
       <div class="text-center mb-3.5">
         <span class="meta-tag block mb-1">Sổ Ký Tên</span>
         <h2 class="text-2xl sm:text-3xl font-serif-luxury font-semibold text-[#23201D]">Gửi một lời nhắn nhỏ</h2>
@@ -661,13 +815,15 @@
         <form onsubmit="handleNoteSubmit(event)" class="space-y-3.5 text-xs">
           <div>
             <label class="block font-medium text-[#23201D] mb-1">Tên của bạn</label>
-            <input type="text" id="input-author" required placeholder="Tên hoặc biệt danh quen thuộc..." class="w-full px-3 py-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D] text-xs transition-colors">
+            <input type="text" id="input-author" required placeholder="Tên hoặc biệt danh quen thuộc..."
+              class="w-full px-3 py-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D] text-xs transition-colors">
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block font-medium text-[#23201D] mb-1">Bạn là</label>
-              <select id="input-role" class="w-full px-3 py-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D] text-xs transition-colors">
+              <select id="input-role"
+                class="w-full px-3 py-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D] text-xs transition-colors">
                 <option value="Bạn thân">Bạn thân</option>
                 <option value="Bạn cùng lớp">Bạn cùng lớp</option>
                 <option value="Gia đình">Gia đình</option>
@@ -682,19 +838,27 @@
               <div class="flex items-center gap-2 pt-1">
                 <label class="cursor-pointer">
                   <input type="radio" name="note-color" value="#FFFBEA" checked class="peer sr-only">
-                  <span class="w-6 h-6 rounded-xs bg-[#FFFBEA] border border-[#D5CCC0] peer-checked:border-[#23201D] peer-checked:ring-1 peer-checked:ring-[#23201D] block" title="Vàng nhạt"></span>
+                  <span
+                    class="w-6 h-6 rounded-xs bg-[#FFFBEA] border border-[#D5CCC0] peer-checked:border-[#23201D] peer-checked:ring-1 peer-checked:ring-[#23201D] block"
+                    title="Vàng nhạt"></span>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="note-color" value="#F9F6F0" class="peer sr-only">
-                  <span class="w-6 h-6 rounded-xs bg-[#F9F6F0] border border-[#D5CCC0] peer-checked:border-[#23201D] peer-checked:ring-1 peer-checked:ring-[#23201D] block" title="Trắng ngà"></span>
+                  <span
+                    class="w-6 h-6 rounded-xs bg-[#F9F6F0] border border-[#D5CCC0] peer-checked:border-[#23201D] peer-checked:ring-1 peer-checked:ring-[#23201D] block"
+                    title="Trắng ngà"></span>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="note-color" value="#F5EFE6" class="peer sr-only">
-                  <span class="w-6 h-6 rounded-xs bg-[#F5EFE6] border border-[#D5CCC0] peer-checked:border-[#23201D] peer-checked:ring-1 peer-checked:ring-[#23201D] block" title="Be mộc"></span>
+                  <span
+                    class="w-6 h-6 rounded-xs bg-[#F5EFE6] border border-[#D5CCC0] peer-checked:border-[#23201D] peer-checked:ring-1 peer-checked:ring-[#23201D] block"
+                    title="Be mộc"></span>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="note-color" value="#EAEFEA" class="peer sr-only">
-                  <span class="w-6 h-6 rounded-xs bg-[#EAEFEA] border border-[#D5CCC0] peer-checked:border-[#23201D] peer-checked:ring-1 peer-checked:ring-[#23201D] block" title="Xanh nhạt"></span>
+                  <span
+                    class="w-6 h-6 rounded-xs bg-[#EAEFEA] border border-[#D5CCC0] peer-checked:border-[#23201D] peer-checked:ring-1 peer-checked:ring-[#23201D] block"
+                    title="Xanh nhạt"></span>
                 </label>
               </div>
             </div>
@@ -702,21 +866,29 @@
 
           <div>
             <label class="block font-medium text-[#23201D] mb-1">Lời chúc</label>
-            <textarea id="input-message" required rows="3" placeholder="Chúc mừng cậu tốt nghiệp nhé..." class="w-full p-2.5 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D] leading-relaxed text-xs transition-colors"></textarea>
+            <textarea id="input-message" required rows="3" placeholder="Chúc mừng cậu tốt nghiệp nhé..."
+              class="w-full p-2.5 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D] leading-relaxed text-xs transition-colors"></textarea>
           </div>
 
           <div>
             <label class="block font-medium text-[#23201D] mb-1">Ảnh kỷ niệm đính kèm (nếu có)</label>
             <div class="flex items-center gap-3">
-              <button type="button" onclick="document.getElementById('input-note-photo').click()" class="px-3 py-1.5 rounded-sm btn-light text-xs flex items-center gap-1.5 shrink-0">
-                <svg class="w-3.5 h-3.5 text-[#5E584F]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+              <button type="button" onclick="document.getElementById('input-note-photo').click()"
+                class="px-3 py-1.5 rounded-sm btn-light text-xs flex items-center gap-1.5 shrink-0">
+                <svg class="w-3.5 h-3.5 text-[#5E584F]" fill="none" stroke="currentColor" stroke-width="1.5"
+                  viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
                 <span>Chọn ảnh từ máy</span>
               </button>
-              <input type="file" id="input-note-photo" accept="image/*" class="hidden" onchange="previewNotePhoto(event)">
-              
+              <input type="file" id="input-note-photo" accept="image/*" class="hidden"
+                onchange="previewNotePhoto(event)">
+
               <div id="note-photo-preview-wrap" class="hidden flex items-center gap-2">
                 <img id="note-photo-preview" src="" class="w-9 h-9 object-cover rounded-xs border border-[#D5CCC0]">
-                <button type="button" onclick="clearNotePhoto()" class="text-[11px] text-[#8C3B43] hover:underline">Bỏ chọn</button>
+                <button type="button" onclick="clearNotePhoto()" class="text-[11px] text-[#8C3B43] hover:underline">Bỏ
+                  chọn</button>
               </div>
             </div>
           </div>
@@ -745,13 +917,14 @@
        TRANG 6: SỔ LƯU BÚT CỦA MỌI NGƯỜI
        ============================================================ -->
   <section id="page-6" class="slide-page">
-    
+
     <div class="max-w-3xl w-full mx-auto my-auto flex flex-col justify-between h-full py-1">
-      
+
       <div class="text-center mb-3">
         <span class="meta-tag block mb-1">Trang Cuối</span>
         <h2 class="text-2xl sm:text-3xl font-serif-luxury font-semibold text-[#23201D]">Sổ Lưu Bút Tốt Nghiệp</h2>
-        <p class="text-xs text-[#8C857B]">Hiện có <span id="total-notes" class="font-semibold text-[#8C3B43]">0</span> lời nhắn được gửi lại</p>
+        <p class="text-xs text-[#8C857B]">Hiện có <span id="total-notes" class="font-semibold text-[#8C3B43]">0</span>
+          lời nhắn được gửi lại</p>
       </div>
 
       <div class="paper-sheet p-4 sm:p-5 flex-1 overflow-y-auto max-h-[58vh]">
@@ -783,9 +956,13 @@
   <!-- ============================================================
        MODAL XEM ẢNH LỚN (LIGHTBOX)
        ============================================================ -->
-  <div id="modal-lightbox" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer" onclick="closeLightbox()">
-    <div class="relative max-w-lg w-full bg-[#FCFBF7] p-3 border border-[#DDD5C7] shadow-2xl" onclick="event.stopPropagation()">
-      <button onclick="closeLightbox()" class="absolute top-4 right-4 w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black transition-colors text-xs z-10">✕</button>
+  <div id="modal-lightbox"
+    class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
+    onclick="closeLightbox()">
+    <div class="relative max-w-lg w-full bg-[#FCFBF7] p-3 border border-[#DDD5C7] shadow-2xl"
+      onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()"
+        class="absolute top-4 right-4 w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black transition-colors text-xs z-10">✕</button>
       <div class="aspect-[4/5] bg-[#F1ECE2] overflow-hidden flex items-center justify-center">
         <img id="lightbox-img" src="" class="w-full h-full object-contain">
       </div>
@@ -797,77 +974,91 @@
   <!-- ============================================================
        MODAL SỬA THÔNG TIN ĐẦY ĐỦ (ADMIN)
        ============================================================ -->
-  <div id="modal-edit" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modal-edit"
+    class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="paper-sheet max-w-md w-full p-6 text-xs max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="flex justify-between items-center pb-2.5 mb-3 border-b border-[#EAE3D5]">
         <div>
           <h3 class="font-serif-luxury font-semibold text-xl text-[#23201D]">Chỉnh sửa thông tin thiệp</h3>
           <p class="text-[11px] text-[#8C857B]">Chế độ quản trị dành cho chủ thiệp</p>
         </div>
-        <button onclick="closeEditModal()" class="w-7 h-7 rounded-sm bg-[#F1ECE2] text-[#5E584F] hover:bg-[#E5DEC9] flex items-center justify-center">✕</button>
+        <button onclick="closeEditModal()"
+          class="w-7 h-7 rounded-sm bg-[#F1ECE2] text-[#5E584F] hover:bg-[#E5DEC9] flex items-center justify-center">✕</button>
       </div>
 
       <div class="space-y-3">
         <div>
           <label class="block font-medium text-[#23201D] mb-0.5">Tên cô ấy</label>
-          <input type="text" id="edit-name" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
+          <input type="text" id="edit-name"
+            class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
         </div>
 
         <div>
           <label class="block font-medium text-[#23201D] mb-0.5">Chuyên ngành</label>
-          <input type="text" id="edit-major" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
+          <input type="text" id="edit-major"
+            class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
         </div>
 
         <div>
           <label class="block font-medium text-[#23201D] mb-0.5">Trường Đại học</label>
-          <input type="text" id="edit-school" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
+          <input type="text" id="edit-school"
+            class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
         </div>
 
         <div>
           <label class="block font-medium text-[#23201D] mb-0.5">Hội trường / Phòng</label>
-          <input type="text" id="edit-hall" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
+          <input type="text" id="edit-hall"
+            class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
         </div>
 
         <div>
           <label class="block font-medium text-[#23201D] mb-0.5">Địa chỉ</label>
-          <input type="text" id="edit-addr" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
+          <input type="text" id="edit-addr"
+            class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
         </div>
 
         <div>
           <label class="block font-medium text-[#23201D] mb-0.5">Ngày giờ tốt nghiệp</label>
-          <input type="datetime-local" id="edit-date" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
+          <input type="datetime-local" id="edit-date"
+            class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]">
         </div>
 
         <div>
           <label class="block font-medium text-[#23201D] mb-0.5">Lời nhắn riêng</label>
-          <textarea id="edit-quote" rows="2" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]"></textarea>
+          <textarea id="edit-quote" rows="2"
+            class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] focus:outline-none focus:border-[#23201D]"></textarea>
         </div>
 
         <div class="pt-2 border-t border-[#EAE3D5] space-y-1.5">
           <label class="block font-medium text-[#23201D] mb-0.5">Bài hát nền (YouTube Link hoặc ID)</label>
-          <input type="text" id="edit-yt-id" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] text-xs font-mono">
+          <input type="text" id="edit-yt-id"
+            class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] text-xs font-mono">
         </div>
 
         <div>
           <label class="block font-medium text-[#23201D] mb-0.5">Mã PIN quản trị viên</label>
-          <input type="text" id="edit-pin" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] text-xs font-mono">
+          <input type="text" id="edit-pin"
+            class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] text-xs font-mono">
         </div>
 
         <!-- CẤU HÌNH SUPABASE -->
         <div class="pt-3 border-t border-[#EAE3D5] space-y-2">
           <div class="flex items-center justify-between">
             <span class="font-semibold text-[#23201D]">Kết nối Supabase Realtime</span>
-            <span id="supabase-modal-badge" class="text-[10px] px-2 py-0.5 rounded-xs bg-gray-100 text-gray-600">Chưa kết nối</span>
+            <span id="supabase-modal-badge" class="text-[10px] px-2 py-0.5 rounded-xs bg-gray-100 text-gray-600">Chưa
+              kết nối</span>
           </div>
 
           <div>
             <label class="block text-[11px] text-[#8C857B] mb-0.5">Supabase Project URL</label>
-            <input type="text" id="edit-sb-url" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] text-xs font-mono">
+            <input type="text" id="edit-sb-url"
+              class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] text-xs font-mono">
           </div>
 
           <div>
             <label class="block text-[11px] text-[#8C857B] mb-0.5">Supabase Publishable / Anon Key</label>
-            <input type="text" id="edit-sb-key" class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] text-xs font-mono">
+            <input type="text" id="edit-sb-key"
+              class="w-full p-2 rounded-sm border border-[#D5CCC0] bg-[#FAF7F0] text-xs font-mono">
           </div>
         </div>
       </div>
@@ -924,6 +1115,8 @@
     let ytPlayer = null;
     let ytReady = false;
     let isMusicPlaying = false;
+    let pendingMusicPlay = false;
+    let musicManuallyPaused = false;
     let toastTimer = null;
 
     const DEFAULT_NOTES = [
@@ -962,6 +1155,7 @@
       initDataSource();
       restoreSavedPhotos();
       initTearSlider();
+      setupAutoMusicUnlock();
     });
 
     function showToast(msg) {
@@ -977,25 +1171,29 @@
     }
 
     // 1. YOUTUBE PLAYER
-    window.onYouTubeIframeAPIReady = function() {
+    window.onYouTubeIframeAPIReady = function () {
       const vid = extractYouTubeId(inviteData.youtubeId) || '6Lrb6Yf21m8';
       ytPlayer = new YT.Player('youtube-player', {
         height: '1',
         width: '1',
         videoId: vid,
         playerVars: {
-          autoplay: 0,
+          autoplay: 1,
           controls: 0,
           loop: 1,
           playlist: vid,
           playsinline: 1
         },
         events: {
-          onReady: function() {
+          onReady: function () {
             ytReady = true;
+            if (!musicManuallyPaused) {
+              try { ytPlayer.playVideo(); } catch(e) {}
+            }
           },
-          onStateChange: function(event) {
+          onStateChange: function (event) {
             if (event.data === YT.PlayerState.PLAYING) {
+              pendingMusicPlay = false;
               setMusicUIState(true);
             } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
               setMusicUIState(false);
@@ -1004,6 +1202,19 @@
         }
       });
     };
+
+    function setupAutoMusicUnlock() {
+      const tryUnlock = (e) => {
+        if (musicManuallyPaused || isMusicPlaying) return;
+        // Bỏ qua nếu người dùng đang bấm chính nút bật/tắt nhạc
+        if (e && e.target && e.target.closest && e.target.closest('button[onclick="toggleMusic()"]')) return;
+        pendingMusicPlay = true;
+        playAudio();
+      };
+      ['pointerdown', 'click', 'touchend', 'keydown'].forEach(evt => {
+        document.addEventListener(evt, tryUnlock, { passive: true });
+      });
+    }
 
     function extractYouTubeId(input) {
       if (!input) return '6Lrb6Yf21m8';
@@ -1015,20 +1226,24 @@
     // 2. ĐIỀU KHIỂN NHẠC
     function toggleMusic() {
       if (isMusicPlaying) {
+        musicManuallyPaused = true;
         pauseAudio();
       } else {
+        musicManuallyPaused = false;
         playAudio();
       }
     }
 
     function playAudio() {
       if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
-        ytPlayer.playVideo();
-        setMusicUIState(true);
+        try {
+          ytPlayer.playVideo();
+        } catch(e) {}
       } else {
+        pendingMusicPlay = true;
         const audio = document.getElementById('bg-audio');
         if (audio) {
-          audio.play().then(() => setMusicUIState(true)).catch(() => {});
+          audio.play().then(() => setMusicUIState(true)).catch(() => { });
         }
       }
     }
@@ -1066,7 +1281,7 @@
       } catch (e) {
         const saved = localStorage.getItem('grad_invite_details');
         if (saved) {
-          try { inviteData = Object.assign({}, DEFAULT_DATA, JSON.parse(saved)); } catch(err){}
+          try { inviteData = Object.assign({}, DEFAULT_DATA, JSON.parse(saved)); } catch (err) { }
         }
       }
 
@@ -1085,7 +1300,7 @@
       if (url && key && window.supabase && window.supabase.createClient) {
         try {
           supabaseClient = window.supabase.createClient(url, key);
-          
+
           if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-600';
           if (text) text.innerText = 'Cloud Sync';
           if (badge) {
@@ -1161,7 +1376,7 @@
             userNotes = JSON.parse(saved);
             renderNotes();
             return;
-          } catch(e) {}
+          } catch (e) { }
         }
       }
 
@@ -1175,7 +1390,7 @@
             return;
           }
         }
-      } catch(e) {}
+      } catch (e) { }
 
       userNotes = [...DEFAULT_NOTES];
 
@@ -1189,7 +1404,7 @@
             return;
           }
         }
-      } catch(e) {}
+      } catch (e) { }
 
       userNotes = [...DEFAULT_NOTES];
       renderNotes();
@@ -1496,7 +1711,7 @@
       inviteData.addr = document.getElementById('edit-addr').value.trim() || DEFAULT_DATA.addr;
       inviteData.date = document.getElementById('edit-date').value || DEFAULT_DATA.date;
       inviteData.quote = document.getElementById('edit-quote').value.trim() || DEFAULT_DATA.quote;
-      
+
       applyDataToDOM();
       closeEditModal();
       showToast('Đang xem trước thay đổi');
@@ -1511,7 +1726,7 @@
       inviteData.date = document.getElementById('edit-date').value || DEFAULT_DATA.date;
       inviteData.quote = document.getElementById('edit-quote').value.trim() || DEFAULT_DATA.quote;
       inviteData.adminPin = document.getElementById('edit-pin').value.trim() || '1234';
-      
+
       const newYt = document.getElementById('edit-yt-id').value.trim();
       if (newYt) {
         inviteData.youtubeId = extractYouTubeId(newYt);
@@ -1556,7 +1771,7 @@
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = function (e) {
         try {
           const imported = JSON.parse(e.target.result);
           inviteData = Object.assign({}, DEFAULT_DATA, imported);
@@ -1565,7 +1780,7 @@
           setupSupabaseClient();
           openEditModal();
           showToast('Đã nạp dữ liệu từ data.json');
-        } catch(err) {
+        } catch (err) {
           showToast('File JSON không hợp lệ');
         }
       };
@@ -1670,7 +1885,7 @@
       if (!file) return;
 
       const reader = new FileReader();
-      reader.onload = async function(evt) {
+      reader.onload = async function (evt) {
         const base64 = evt.target.result;
         const imgEl = document.getElementById(imgElementId);
 
@@ -1727,7 +1942,7 @@
       currentNotePhotoFile = file;
 
       const reader = new FileReader();
-      reader.onload = function(evt) {
+      reader.onload = function (evt) {
         currentNotePhotoBase64 = evt.target.result;
         document.getElementById('note-photo-preview').src = currentNotePhotoBase64;
         document.getElementById('note-photo-preview-wrap').classList.remove('hidden');
@@ -1762,10 +1977,11 @@
       const details = encodeURIComponent(`Lễ trao bằng tốt nghiệp cử nhân của ${inviteData.name}\nChuyên ngành: ${inviteData.major}\nĐịa điểm: ${inviteData.hall} - ${inviteData.addr}`);
       const loc = encodeURIComponent(`${inviteData.hall}, ${inviteData.addr}`);
       const d = new Date(inviteData.date);
-      const start = d.toISOString().replace(/-|:|\.\d\d\d/g,"");
-      const end = new Date(d.getTime() + 3*3600*1000).toISOString().replace(/-|:|\.\d\d\d/g,"");
+      const start = d.toISOString().replace(/-|:|\.\d\d\d/g, "");
+      const end = new Date(d.getTime() + 3 * 3600 * 1000).toISOString().replace(/-|:|\.\d\d\d/g, "");
       window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&details=${details}&location=${loc}`, '_blank');
     }
   </script>
 </body>
+
 </html>
