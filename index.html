@@ -317,7 +317,7 @@
         <span class="w-[2px] h-2.5 bg-[#8C3B43] block"></span>
         <span class="w-[2px] h-1.5 bg-[#8C3B43] block"></span>
       </span>
-      <span id="music-label" class="truncate text-[#23201D]">A Little Dream of Me</span>
+      <span id="music-label" class="truncate text-[#23201D]">Music</span>
     </button>
   </header>
 
@@ -1188,7 +1188,7 @@
           onReady: function () {
             ytReady = true;
             if (!musicManuallyPaused) {
-              try { ytPlayer.playVideo(); } catch(e) {}
+              try { ytPlayer.playVideo(); } catch (e) { }
             }
           },
           onStateChange: function (event) {
@@ -1238,7 +1238,7 @@
       if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
         try {
           ytPlayer.playVideo();
-        } catch(e) {}
+        } catch (e) { }
       } else {
         pendingMusicPlay = true;
         const audio = document.getElementById('bg-audio');
